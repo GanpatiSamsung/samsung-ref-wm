@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 
 <meta name="viewport"
-content="width=device-width, initial-scale=1">
+content="width=device-width,initial-scale=1">
 
 <meta name="theme-color" content="#00584f">
 
@@ -37,6 +37,7 @@ body{
       #44e0c249,
       transparent 39%
     ),
+
     radial-gradient(
       130% 100% at 140% 136%,
       #05453e 80%,
@@ -44,6 +45,7 @@ body{
       #ffdc85 80.4%,
       transparent 80.65%
     ),
+
     linear-gradient(
       145deg,
       #012d31,
@@ -93,8 +95,10 @@ main{
   display:block;
   width:100%;
   height:auto;
+
   pointer-events:none;
   user-select:none;
+
   -webkit-touch-callout:none;
   -webkit-user-drag:none;
 
@@ -112,7 +116,7 @@ main{
 }
 
 
-/* FORM DESIGN */
+/* FORM */
 
 form,dialog,#stage{
   border-radius:24px;
@@ -126,6 +130,7 @@ form,#stage{
   position:sticky;
   align-self:start;
   top:max(16px,calc(50svh - 400px));
+
   width:min(89%,530px);
   margin:16px auto;
 }
@@ -133,6 +138,7 @@ form,#stage{
 form,dialog{
   border:1px solid #ddfff4;
   color:inherit;
+
   padding:24px 27px;
 
   background:
@@ -178,8 +184,7 @@ em{
   width:21%;
 }
 
-.rf-art svg,
-#spin svg{
+.rf-art svg,#spin svg{
   display:block;
   width:100%;
   height:auto;
@@ -202,16 +207,20 @@ small{
 .box,button,#download{
   display:flex;
   align-items:center;
+
   min-height:46px;
   min-width:0;
 
   border:1px solid #bbd7cf;
   border-radius:12px;
+
   padding:0 13px;
 
   background:white;
   color:#055c54;
+
   font-weight:700;
+
   gap:9px;
 }
 
@@ -226,11 +235,18 @@ input{
   min-width:0;
   width:100%;
   padding:10px 0;
+
   border:0;
   outline:0;
+
   background:transparent;
   color:#112f30;
+
   font:400 16px system-ui;
+}
+
+#serial{
+  text-transform:uppercase;
 }
 
 .row{
@@ -242,13 +258,15 @@ button,#download{
   cursor:pointer;
   justify-content:center;
   flex:1;
+
   background:#eaf9f5;
+
   font:700 15px system-ui;
+
   text-decoration:none;
 }
 
-button:hover,
-#download:hover{
+button:hover,#download:hover{
   filter:brightness(.96);
 }
 
@@ -296,19 +314,22 @@ svg{
     );
 
   color:#103d36;
+
   border-color:#efb12d;
+
   min-height:50px;
 }
 
 #send{
   width:100%;
   margin-top:18px;
+
   box-shadow:0 6px 16px #ce8e1838;
+
   font-size:16px;
 }
 
-#send:active,
-#scan:active{
+#send:active,#scan:active{
   transform:scale(.985);
 }
 
@@ -331,8 +352,10 @@ p{
 .good{
   color:#006753;
   background:#ddf7ed;
+
   border-radius:10px;
   padding:8px;
+
   font-weight:650;
 }
 
@@ -342,7 +365,7 @@ p{
 }
 
 
-/* CAMERA AND SCANNER */
+/* CAMERA */
 
 dialog{
   width:min(95vw,480px);
@@ -381,6 +404,7 @@ video{
   border-radius:14px;
 
   box-shadow:0 0 0 350px #002c256f;
+
   pointer-events:none;
 }
 
@@ -397,7 +421,7 @@ video{
 }
 
 
-/* REWARD SCREEN */
+/* REWARD STAGE */
 
 #stage{
   width:min(89%,460px);
@@ -424,7 +448,7 @@ video{
 }
 
 
-/* LOADING ANIMATION */
+/* REF & WM LOADING ANIMATION */
 
 #wait b{
   color:#d5fff4;
@@ -463,31 +487,53 @@ video{
   animation:loadbar 1.45s infinite linear;
 }
 
-#spin .drum{
-  transform-origin:216px 138px;
-  animation:wash 2.9s ease-in-out infinite;
+
+/* FRIDGE DOOR */
+
+#spin .door{
+  transform-origin:30px 92px;
+  animation:openDoor 3.5s ease-in-out infinite;
 }
+
+
+/* COOLING SNOWFLAKE */
 
 #spin .cold{
-  transform-origin:84px 63px;
-  animation:cool 2.6s ease-in-out infinite;
+  transform-origin:84px 51px;
+  animation:cool 3.5s linear infinite;
 }
 
-#spin .bubble{
-  animation:rise 2.4s ease-out infinite;
+
+/* WASHING MACHINE DRUM */
+
+#spin .drum{
+  transform-origin:216px 138px;
+  animation:wash 2.8s ease-in-out infinite;
 }
 
-#spin .b2{
-  animation-delay:-.8s;
-}
 
-#spin .b3{
-  animation-delay:-1.6s;
+/* MOVING WATER */
+
+#spin .water{
+  animation:water 1.45s linear infinite;
 }
 
 #spin .flash{
-  animation:glow 1.5s ease-in-out infinite alternate;
+  animation:glow 1.2s ease-in-out infinite alternate;
 }
+
+#spin .bubble{
+  animation:rise 1.9s ease-out infinite;
+}
+
+#spin .b2{
+  animation-delay:-.65s;
+}
+
+#spin .b3{
+  animation-delay:-1.3s;
+}
+
 
 @keyframes loadbar{
   to{
@@ -495,46 +541,86 @@ video{
   }
 }
 
-@keyframes wash{
-  55%{
-    transform:rotate(410deg);
+@keyframes openDoor{
+
+  0%,8%,92%,100%{
+    transform:none;
   }
-  100%{
-    transform:rotate(360deg);
+
+  37%,64%{
+    transform:scaleX(.16) skewY(-6deg);
   }
+
 }
 
 @keyframes cool{
+
   50%{
-    transform:scale(1.15) rotate(60deg);
+    transform:rotate(180deg) scale(1.17);
   }
+
+  100%{
+    transform:rotate(360deg);
+  }
+
+}
+
+@keyframes wash{
+
+  0%{
+    transform:rotate(0);
+  }
+
+  55%{
+    transform:rotate(570deg);
+  }
+
+  100%{
+    transform:rotate(360deg);
+  }
+
+}
+
+@keyframes water{
+
+  to{
+    transform:translateX(-64px);
+  }
+
 }
 
 @keyframes rise{
+
   0%{
     opacity:0;
-    transform:translateY(15px);
+    transform:translateY(10px);
   }
+
   25%{
     opacity:1;
   }
+
   100%{
     opacity:0;
-    transform:translate(10px,-45px);
+    transform:translate(6px,-42px);
   }
+
 }
 
 @keyframes glow{
+
   from{
     opacity:.35;
   }
+
   to{
     opacity:1;
   }
+
 }
 
 
-/* SCRATCH CARD */
+/* SCRATCH SCREEN */
 
 #scratch h2{
   color:#ffdd82;
@@ -543,6 +629,7 @@ video{
 #rub{
   position:relative;
   overflow:hidden;
+
   margin:24px 0;
 
   border:3px solid #ffda83;
@@ -561,8 +648,10 @@ video{
 #under{
   position:absolute;
   inset:0;
+
   display:grid;
   place-items:center;
+
   font:900 56px Arial;
 }
 
@@ -597,14 +686,16 @@ canvas{
 }
 
 @keyframes pop{
+
   from{
     opacity:0;
     transform:scale(.8);
   }
+
 }
 
 
-/* LAPTOP OPTIMIZATION */
+/* LAPTOP RESPONSIVE */
 
 @media(min-width:821px) and (max-height:840px){
 
@@ -643,7 +734,7 @@ canvas{
 }
 
 
-/* MOBILE OPTIMIZATION */
+/* MOBILE RESPONSIVE */
 
 @media(max-width:820px){
 
@@ -661,6 +752,7 @@ canvas{
     position:relative;
     top:auto;
     align-self:center;
+
     width:min(94%,510px);
     margin:18px auto 24px;
   }
@@ -735,7 +827,9 @@ canvas{
 
 <script>
 
-/* REFRIGERATOR AND WASHING MACHINE ANIMATION */
+/* ==========================================
+   ANIMATED REFRIGERATOR & WASHING MACHINE
+========================================== */
 
 document.addEventListener("DOMContentLoaded",()=>{
 
@@ -743,146 +837,209 @@ document.addEventListener("DOMContentLoaded",()=>{
 
     return `
 
-    <svg viewBox="0 0 320 222"
-     aria-hidden="true"
-     focusable="false">
+    <svg
+      viewBox="0 0 320 222"
+      aria-hidden="true">
 
       <defs>
 
         <linearGradient id="${id}metal">
 
-          <stop stop-color="#cce8e4"/>
+          <stop stop-color="#acd4cf"/>
 
-          <stop offset=".3" stop-color="#ffffff"/>
+          <stop offset=".32" stop-color="#fff"/>
 
-          <stop offset="1" stop-color="#afd7d1"/>
-
-        </linearGradient>
-
-        <linearGradient
-          id="${id}glass"
-          x2=".7"
-          y2="1">
-
-          <stop stop-color="#207d79"/>
-
-          <stop offset="1" stop-color="#002c36"/>
+          <stop offset="1" stop-color="#a5cfc9"/>
 
         </linearGradient>
+
+        <radialGradient id="${id}glass">
+
+          <stop stop-color="#17757d"/>
+
+          <stop offset="1" stop-color="#002736"/>
+
+        </radialGradient>
+
+        <clipPath id="${id}round">
+
+          <circle cx="216" cy="138" r="39"/>
+
+        </clipPath>
 
       </defs>
 
+
       <ellipse
-        cx="159"
+        cx="160"
         cy="207"
-        rx="139"
-        ry="10"
-        fill="#002d3040"
+        rx="137"
+        ry="9"
+        fill="#002d3055"
       />
 
-      <rect
-        x="32"
-        y="12"
-        width="112"
-        height="194"
-        rx="10"
-        fill="#34887f"
-      />
+
+      <!-- REFRIGERATOR BODY -->
 
       <rect
         x="30"
         y="10"
-        width="108"
-        height="193"
-        rx="9"
+        width="110"
+        height="194"
+        rx="10"
         fill="url(#${id}metal)"
-        stroke="#438e87"
+        stroke="#35877d"
       />
 
-      <path
-        d="M30 92H138"
-        stroke="#0c5d58"
-        stroke-width="5"
-      />
 
-      <path
-        d="M43 62V81M43 105V139"
-        stroke="#296e6c"
-        stroke-width="5"
-        stroke-linecap="round"
+      <!-- REFRIGERATOR INTERIOR -->
+
+      <rect
+        x="39"
+        y="98"
+        width="91"
+        height="96"
+        rx="5"
+        fill="#6ad7da"
       />
 
       <rect
-        x="67"
-        y="24"
-        width="34"
-        height="5"
-        rx="2"
-        fill="#679d99"
+        class="flash"
+        x="44"
+        y="103"
+        width="81"
+        height="85"
+        rx="4"
+        fill="#e2ffff"
       />
 
-      <g class="cold"
-         stroke="#009587"
-         stroke-width="4"
-         stroke-linecap="round">
+      <path
+        d="M40 131H130M40 166H130"
+        stroke="#fff"
+        stroke-width="4"
+      />
+
+      <path
+        d="M59 128v-15h11v15M94 163v-25h13v25"
+        fill="#11a899"
+      />
+
+      <circle
+        cx="79"
+        cy="155"
+        r="8"
+        fill="#ffbe42"
+      />
+
+
+      <!-- ANIMATED DOOR -->
+
+      <g class="door">
+
+        <rect
+          x="30"
+          y="92"
+          width="108"
+          height="110"
+          rx="7"
+          fill="url(#${id}metal)"
+          stroke="#438e87"
+        />
 
         <path
-          id="${id}ice"
-          d="M84 45V81M78 50L84 56 90 50M78 76L84 70 90 76"
-        />
-
-        <use
-          href="#${id}ice"
-          transform="rotate(60 84 63)"
-        />
-
-        <use
-          href="#${id}ice"
-          transform="rotate(120 84 63)"
+          d="M122 104v38"
+          stroke="#226c65"
+          stroke-width="5"
+          stroke-linecap="round"
         />
 
       </g>
 
-      <rect
-        x="145" y="51"
-        width="146" height="155"
-        rx="12" fill="#20766e"
+
+      <path
+        d="M30 91H139"
+        stroke="#124f4e"
+        stroke-width="4"
       />
 
+
+      <!-- COOLING ANIMATION -->
+
+      <g
+        class="cold"
+        stroke="#009587"
+        stroke-width="4"
+        stroke-linecap="round">
+
+        <path
+          id="${id}ice"
+          d="M84 29V73M77 34L84 41 91 34M77 68L84 61 91 68"
+        />
+
+        <use
+          href="#${id}ice"
+          transform="rotate(60 84 51)"
+        />
+
+        <use
+          href="#${id}ice"
+          transform="rotate(120 84 51)"
+        />
+
+      </g>
+
+
+      <!-- WASHING MACHINE BODY -->
+
       <rect
-        x="142" y="49"
-        width="144" height="154"
+        x="143"
+        y="49"
+        width="144"
+        height="155"
         rx="11"
         fill="url(#${id}metal)"
         stroke="#438e87"
       />
 
       <rect
-        x="152" y="59"
-        width="124" height="23"
-        rx="6" fill="#073c42"
+        x="153"
+        y="59"
+        width="124"
+        height="23"
+        rx="6"
+        fill="#073c42"
       />
 
       <rect
-        x="161" y="66"
-        width="27" height="7"
-        rx="2" fill="#93e7da"
+        x="162"
+        y="67"
+        width="27"
+        height="7"
+        rx="2"
+        fill="#93e7da"
       />
 
       <circle
-        cx="215" cy="70"
-        r="8" fill="#ecfffa"
+        cx="215"
+        cy="70"
+        r="8"
+        fill="#ecfffa"
       />
 
       <circle
-        cx="258" cy="70"
+        cx="258"
+        cy="70"
         r="4"
         fill="#ffd45d"
         class="flash"
       />
 
+
+      <!-- GLASS DOOR -->
+
       <circle
-        cx="216" cy="138"
+        cx="216"
+        cy="138"
         r="51"
         fill="#d7f5ee"
         stroke="#79b0a8"
@@ -890,61 +1047,88 @@ document.addEventListener("DOMContentLoaded",()=>{
       />
 
       <circle
-        cx="216" cy="138"
+        cx="216"
+        cy="138"
         r="44"
         fill="url(#${id}glass)"
         stroke="#093944"
         stroke-width="5"
       />
 
-      <g class="drum">
 
-        <circle
-          cx="216"
-          cy="138"
-          r="36"
-          stroke="#54cbbe"
-          stroke-width="3"
-          stroke-dasharray="6 7"
-          fill="none"
-        />
+      <!-- ANIMATED DRUM -->
+
+      <g clip-path="url(#${id}round)">
+
+        <g class="drum">
+
+          <circle
+            cx="216"
+            cy="138"
+            r="36"
+            stroke="#64d6c7"
+            stroke-width="4"
+            stroke-dasharray="6 7"
+          />
+
+          <path
+            d="M187 126Q198 95 228 112L223 125Q208 127 196 140Z"
+            fill="#ffc84d"
+          />
+
+          <path
+            d="M200 151Q221 160 240 125L248 148Q231 182 202 165Z"
+            fill="#bafaf1"
+          />
+
+        </g>
+
+
+        <!-- WATER MOVEMENT -->
 
         <path
-          d="M183 135Q198 116 217 137T249 133A33 33 0 0 1 183 135"
-          fill="#28cbb6"
-        />
-
-        <path
-          d="M185 148Q199 137 216 148T247 150A33 33 0 0 1 185 148"
-          fill="#93f5e7"
+          class="water"
+          d="M125 143q16 -12 32 0t32 0t32 0t32 0t32 0t32 0v46H125Z"
+          fill="#13cfca"
+          opacity=".78"
         />
 
         <circle
-          cx="201" cy="118"
-          r="5" fill="#dbfffc"
+          class="bubble"
+          cx="196" cy="161"
+          r="4"
+          fill="white"
         />
 
         <circle
-          cx="221" cy="124"
-          r="3" fill="#dbfffc"
+          class="bubble b2"
+          cx="219" cy="155"
+          r="6"
+          fill="#c7ffff"
+        />
+
+        <circle
+          class="bubble b3"
+          cx="234" cy="168"
+          r="3"
+          fill="white"
         />
 
       </g>
+
 
       <path
         d="M188 118Q198 102 219 103"
         stroke="white"
         stroke-width="5"
         stroke-linecap="round"
-        opacity=".64"
-        fill="none"
+        opacity=".65"
       />
 
-      <g
-        fill="#ffe199"
-        stroke="#eeae34"
-        stroke-width="1.5"
-        class="flash">
+
+      <!-- GOLD SPARKLES -->
+
+      <g fill="#ffdf84" class="flash">
 
         <path
           d="M186 3Q188 23 205 25Q188 28 186 46Q183 28 166 25Q183 23 186 3Z"
@@ -956,19 +1140,32 @@ document.addEventListener("DOMContentLoaded",()=>{
 
       </g>
 
+
       <g
         fill="#83eedb"
-        stroke="#f4fffe"
+        stroke="#fff"
         stroke-width="2">
 
-        <circle class="bubble"
-          cx="243" cy="28" r="8"/>
+        <circle
+          class="bubble"
+          cx="243"
+          cy="28"
+          r="8"
+        />
 
-        <circle class="bubble b2"
-          cx="300" cy="96" r="7"/>
+        <circle
+          class="bubble b2"
+          cx="300"
+          cy="96"
+          r="7"
+        />
 
-        <circle class="bubble b3"
-          cx="14" cy="116" r="6"/>
+        <circle
+          class="bubble b3"
+          cx="14"
+          cy="116"
+          r="6"
+        />
 
       </g>
 
@@ -978,33 +1175,13 @@ document.addEventListener("DOMContentLoaded",()=>{
 
   }
 
-  const heading=document.querySelector("#form h1");
 
-  if(heading){
+  document.querySelector(".rf-art")
+    .innerHTML=appliances("header");
 
-    heading.insertAdjacentHTML(
 
-      "afterend",
-
-      '<div class="rf-category">'+
-      'Refrigerator &amp; Washing Machine'+
-      '</div>'+
-
-      '<div class="rf-art" aria-hidden="true">'+
-      appliances("refTop")+
-      '</div>'
-
-    );
-
-  }
-
-  const loader=document.getElementById("spin");
-
-  if(loader){
-
-    loader.innerHTML=appliances("refLoad");
-
-  }
+  document.getElementById("spin")
+    .innerHTML=appliances("loader");
 
 });
 
@@ -1017,7 +1194,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 <main>
 
 
-<!-- REF-WM POSTER -->
+<!-- HOMEPAGE IMAGE -->
 
 <img
   src="./ref-wm.webp.jpeg"
@@ -1037,6 +1214,14 @@ document.addEventListener("DOMContentLoaded",()=>{
   <div class="brand">SAMSUNG</div>
 
   <h1>Scratch <em>&amp; Win</em></h1>
+
+  <div class="rf-category">
+
+    Refrigerator &amp; Washing Machine
+
+  </div>
+
+  <div class="rf-art" aria-hidden="true"></div>
 
 
   <label for="customer">Customer Name</label>
@@ -1064,7 +1249,6 @@ document.addEventListener("DOMContentLoaded",()=>{
       id="mobile"
       inputmode="numeric"
       pattern="[6-9][0-9]{9}"
-      maxlength="10"
       placeholder="10-digit mobile number"
       required
     >
@@ -1088,6 +1272,8 @@ document.addEventListener("DOMContentLoaded",()=>{
 
   </div>
 
+
+  <!-- BILL PHOTO -->
 
   <div class="label">Upload Bill Photo</div>
 
@@ -1113,13 +1299,15 @@ document.addEventListener("DOMContentLoaded",()=>{
 
     </button>
 
+
     <button type="button" id="choose">
 
       <svg viewBox="0 0 24 24">
 
         <rect
           x="3" y="3"
-          width="18" height="18"
+          width="18"
+          height="18"
           rx="3"
         />
 
@@ -1132,6 +1320,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       Gallery
 
     </button>
+
 
     <input
       type="file"
@@ -1151,16 +1340,24 @@ document.addEventListener("DOMContentLoaded",()=>{
   </div>
 
 
-  <!-- REQUIRED SERIAL NUMBER -->
+  <!-- REQUIRED 14 CHARACTER SERIAL -->
 
-  <label for="serial">IMEI / Serial Number</label>
+  <label for="serial">
+
+    IMEI / Serial Number
+
+    <small>(14 characters)</small>
+
+  </label>
 
   <div class="box">
 
     <input
       id="serial"
-      maxlength="64"
-      placeholder="Scan or enter number"
+      type="text"
+      pattern="[A-Za-z0-9]{14}"
+      placeholder="Scan or enter 14 characters"
+      title="Exactly 14 letters or digits"
       autocapitalize="characters"
       spellcheck="false"
       required
@@ -1172,7 +1369,9 @@ document.addEventListener("DOMContentLoaded",()=>{
   <div class="row" id="checks">
 
     <button type="button" id="check">
+
       Check
+
     </button>
 
     <button type="button" id="scan">
@@ -1191,18 +1390,17 @@ document.addEventListener("DOMContentLoaded",()=>{
 
   </div>
 
+
   <p id="info" role="status"></p>
 
   <hr>
 
 
-  <!-- OPTIONAL DEALER MOBILE -->
+  <!-- MANDATORY DEALER MOBILE -->
 
   <label for="dealer">
 
-    Dealer Mobile No.
-
-    <small>(Optional)</small>
+    Dealer Mobile No. *
 
   </label>
 
@@ -1215,8 +1413,8 @@ document.addEventListener("DOMContentLoaded",()=>{
       type="tel"
       inputmode="numeric"
       pattern="[6-9][0-9]{9}"
-      maxlength="10"
       placeholder="Dealer mobile number"
+      required
     >
 
   </div>
@@ -1235,9 +1433,10 @@ document.addEventListener("DOMContentLoaded",()=>{
 </form>
 
 
-<!-- LOADING AND REWARD SECTION -->
+<!-- LOADING AND COUPON SCREEN -->
 
 <section id="stage" hidden>
+
 
   <div id="wait" role="status" hidden>
 
@@ -1257,7 +1456,9 @@ document.addEventListener("DOMContentLoaded",()=>{
     <div id="rub">
 
       <div id="under" aria-hidden="true">
+
         ✦ ₹ ✦
+
       </div>
 
       <canvas
@@ -1276,8 +1477,6 @@ document.addEventListener("DOMContentLoaded",()=>{
   </div>
 
 
-  <!-- FINAL MINT LUXURY COUPON -->
-
   <div id="prize" hidden>
 
     <canvas
@@ -1286,6 +1485,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       height="2048"
       role="img"
     ></canvas>
+
 
     <a id="download" hidden>
 
@@ -1309,7 +1509,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 </main>
 
 
-<!-- CAMERA DIALOG -->
+<!-- CAMERA SCANNER -->
 
 <dialog id="cam" aria-labelledby="title">
 
@@ -1333,7 +1533,9 @@ document.addEventListener("DOMContentLoaded",()=>{
   <div class="row">
 
     <button type="button" id="cancel">
+
       Cancel
+
     </button>
 
     <button type="button" id="snap"></button>
@@ -1348,9 +1550,9 @@ document.addEventListener("DOMContentLoaded",()=>{
 "use strict";
 
 
-/* ===================================
-   REF-WM GOOGLE APPS SCRIPT URL
-   =================================== */
+/* ==========================================
+   EXISTING REF-WM WEB APP URL
+========================================== */
 
 const API="https://script.google.com/macros/s/AKfycbybDtOAC3IeX-mVIZ4mFguRkxMmNS3WKlVewohW9VsYlgD2cOjde0WXZpWpqj_jPoLW/exec";
 
@@ -1368,13 +1570,32 @@ const cam=$("cam");
 
 const video=$("video");
 
-const norm=x=>x.trim().toUpperCase();
+
+/* EXACT SERIAL VALIDATION */
+
+const norm=x=>x.toUpperCase();
 
 const validID=s=>
-  /^[A-Z0-9][A-Z0-9._/-]{0,63}$/.test(s);
+
+  typeof s==="string" &&
+
+  /^[A-Za-z0-9]{14}$/.test(s);
+
+
+const validPhone=s=>
+
+  /^[6-9][0-9]{9}$/.test(s);
+
+
+const serialHelp=
+
+  "Enter exactly 14 letters or digits, without spaces.";
+
 
 const sleep=ms=>
+
   new Promise(r=>setTimeout(r,ms));
+
 
 let busy=false;
 let blocked=false;
@@ -1417,7 +1638,7 @@ function lock(on){
 }
 
 
-/* GOOGLE SHEET API */
+/* GOOGLE SHEET CONNECTION */
 
 async function api(data){
 
@@ -1459,6 +1680,7 @@ async function api(data){
 
     });
 
+
     const r=await res.json();
 
     if(!res.ok||r.version!==5){
@@ -1492,7 +1714,9 @@ async function api(data){
 }
 
 
-/* AUTOMATIC DEALER NAME */
+/* ==========================================
+   AUTOMATIC DEALER NAME
+========================================== */
 
 dm.oninput=()=>{
 
@@ -1502,7 +1726,7 @@ dm.oninput=()=>{
 
   const n=dm.value;
 
-  if(/^[6-9]\d{9}$/.test(n)){
+  if(validPhone(n)){
 
     dt=setTimeout(async()=>{
 
@@ -1514,6 +1738,7 @@ dm.oninput=()=>{
 
       });
 
+
       if(n===dm.value){
 
         note(
@@ -1522,9 +1747,15 @@ dm.oninput=()=>{
 
           r.ok
 
-            ?(r.name
-              ?"Dealer · "+r.name
-              :"Dealer not listed. You can continue.")
+            ?(
+
+              r.name
+
+                ?"Dealer · "+r.name
+
+                :"Dealer not listed. You can continue."
+
+            )
 
             :r.error,
 
@@ -1562,6 +1793,7 @@ function result(id,r){
 
   resetCheck();
 
+
   if(!r.ok&&r.tag!=="DUPLICATE"){
 
     return note(
@@ -1576,13 +1808,16 @@ function result(id,r){
 
   }
 
+
   sn.value=id;
+
 
   if(r.tag==="DUPLICATE"){
 
     blocked=true;
 
     $("send").disabled=true;
+
 
     note(
 
@@ -1594,6 +1829,7 @@ function result(id,r){
 
     );
 
+
     $("info").scrollIntoView({
 
       block:"center"
@@ -1604,7 +1840,9 @@ function result(id,r){
 
   }
 
+
   const p=r.product;
+
 
   note(
 
@@ -1634,13 +1872,14 @@ async function check(){
 
   const v=seq;
 
-  if(!validID(id)){
+
+  if(!validID(sn.value)){
 
     return note(
 
       "info",
 
-      "Scan or enter a valid serial number.",
+      serialHelp,
 
       "bad"
 
@@ -1648,7 +1887,9 @@ async function check(){
 
   }
 
+
   note("info","Checking product…");
+
 
   const r=await api({
 
@@ -1658,7 +1899,14 @@ async function check(){
 
   });
 
-  if(v===seq&&id===norm(sn.value)){
+
+  if(
+
+    v===seq &&
+
+    id===norm(sn.value)
+
+  ){
 
     result(id,r);
 
@@ -1667,17 +1915,33 @@ async function check(){
 }
 
 
+/* AUTOMATIC CHECK AT 14 CHARACTERS */
+
 sn.oninput=()=>{
 
   resetCheck();
 
-  if(sn.value.trim().length>=5){
 
-    timer=setTimeout(check,600);
+  if(validID(sn.value)){
+
+    timer=setTimeout(check,350);
+
+  }else if(sn.value){
+
+    note(
+
+      "info",
+
+      serialHelp,
+
+      sn.value.length>=14?"bad":""
+
+    );
 
   }
 
 };
+
 
 sn.onkeydown=e=>{
 
@@ -1693,6 +1957,7 @@ sn.onkeydown=e=>{
 
 $("check").onclick=check;
 
+
 form.oninput=()=>{
 
   rid="";
@@ -1702,7 +1967,9 @@ form.oninput=()=>{
 };
 
 
-/* AUTOMATIC BILL PHOTO COMPRESSION */
+/* ==========================================
+   BILL PHOTO COMPRESSION
+========================================== */
 
 function bill(img){
 
@@ -1712,42 +1979,64 @@ function bill(img){
 
   if(!w||!h)throw Error();
 
+
   const c=document.createElement("canvas");
 
+
   const k=Math.min(
+
     1,
+
     1700/Math.max(w,h)
+
   );
+
 
   c.width=Math.round(w*k);
 
   c.height=Math.round(h*k);
 
+
   const g=c.getContext("2d");
+
 
   g.fillStyle="white";
 
   g.fillRect(
+
     0,0,c.width,c.height
+
   );
+
 
   g.drawImage(
+
     img,0,0,c.width,c.height
+
   );
 
+
   let url=c.toDataURL(
+
     "image/jpeg",
+
     .85
+
   );
+
 
   if(url.length>1000000){
 
     url=c.toDataURL(
+
       "image/jpeg",
+
       .73
+
     );
 
   }
+
 
   if(
 
@@ -1760,6 +2049,7 @@ function bill(img){
     throw Error();
 
   }
+
 
   invoice=url.split(",")[1];
 
@@ -1791,6 +2081,7 @@ $("choose").onclick=()=>{
 
 };
 
+
 $("take").onclick=()=>{
 
   if(navigator.maxTouchPoints){
@@ -1818,11 +2109,13 @@ for(const input of [$("live"),$("pick")]){
 
     clearBill();
 
+
     if(
 
       f.size>25*1024*1024 ||
 
-      !/^image\/(jpeg|png|webp|heic|heif)$/i.test(f.type)
+      !/^image\/(jpeg|png|webp|heic|heif)$/i
+        .test(f.type)
 
     ){
 
@@ -1836,9 +2129,14 @@ for(const input of [$("live"),$("pick")]){
 
     }
 
+
     const url=URL.createObjectURL(f);
 
+
     lock(true);
+
+    note("msg");
+
 
     try{
 
@@ -1873,9 +2171,9 @@ for(const input of [$("live"),$("pick")]){
 }
 
 
-/* ===================================
-   QR / BARCODE / TEXT SCANNER
-   =================================== */
+/* ==========================================
+   QR / BARCODE / OCR SCANNER
+========================================== */
 
 const cdn="https://cdn.jsdelivr.net/npm/";
 
@@ -1909,6 +2207,7 @@ function load(src,hash){
 
 let ready;
 
+
 function warm(){
 
   if(!ready){
@@ -1927,6 +2226,7 @@ function warm(){
 
       }
 
+
       await ZXingWASM.prepareZXingModule({
 
         overrides:{
@@ -1938,6 +2238,7 @@ function warm(){
         fireImmediately:true
 
       });
+
 
       return ZXingWASM;
 
@@ -1956,7 +2257,7 @@ function warm(){
 }
 
 
-/* PRINTED SERIAL NUMBER READING */
+/* PRINTED SERIAL NUMBER OCR */
 
 async function initText(token){
 
@@ -1972,7 +2273,9 @@ async function initText(token){
 
   }
 
+
   if(token!==session)return;
+
 
   const w=await Tesseract.createWorker(
 
@@ -1994,6 +2297,7 @@ async function initText(token){
 
   );
 
+
   if(token!==session){
 
     w.terminate();
@@ -2002,6 +2306,7 @@ async function initText(token){
 
   }
 
+
   await w.setParameters({
 
     tessedit_pageseg_mode:"11",
@@ -2009,6 +2314,7 @@ async function initText(token){
     user_defined_dpi:"300"
 
   });
+
 
   if(token===session){
 
@@ -2029,10 +2335,14 @@ function stop(){
 
   session++;
 
+
   video.srcObject?.getTracks()
+
     .forEach(t=>t.stop());
 
+
   video.srcObject=null;
+
 
   if(worker){
 
@@ -2041,6 +2351,7 @@ function stop(){
     worker=null;
 
   }
+
 
   if(cam.open){
 
@@ -2053,6 +2364,7 @@ function stop(){
 
 $("cancel").onclick=stop;
 
+
 cam.oncancel=e=>{
 
   e.preventDefault();
@@ -2061,7 +2373,9 @@ cam.oncancel=e=>{
 
 };
 
+
 addEventListener("pagehide",stop);
+
 
 document.addEventListener(
 
@@ -2078,6 +2392,7 @@ document.addEventListener(
   }
 
 );
+
 
 sn.onfocus=warm;
 
@@ -2116,6 +2431,7 @@ async function camera(scan){
 
   }
 
+
   if(scan){
 
     clearTimeout(timer);
@@ -2126,14 +2442,21 @@ async function camera(scan){
 
   }
 
+
   const token=++session;
+
 
   $("choices").replaceChildren();
 
+
   $("view").classList.toggle(
+
     "reading",
+
     scan
+
   );
+
 
   note(
 
@@ -2143,17 +2466,19 @@ async function camera(scan){
 
   );
 
+
   note(
 
     "guide",
 
     scan
 
-      ?"Center the serial barcode, QR or printed S/N."
+      ?"Center the 14-character barcode, QR or printed S/N."
 
       :"Fit the full bill in the frame."
 
   );
+
 
   note(
 
@@ -2163,7 +2488,9 @@ async function camera(scan){
 
   );
 
+
   $("snap").disabled=!scan;
+
 
   $("snap").onclick=()=>{
 
@@ -2195,11 +2522,14 @@ async function camera(scan){
 
   };
 
+
   cam.showModal();
+
 
   try{
 
     const stream=await navigator.mediaDevices
+
       .getUserMedia({
 
         video:{
@@ -2222,23 +2552,30 @@ async function camera(scan){
 
       });
 
+
     if(token!==session){
 
       stream.getTracks().forEach(
+
         t=>t.stop()
+
       );
 
       return;
 
     }
 
+
     video.srcObject=stream;
 
     await video.play();
 
+
     if(token!==session)return;
 
+
     $("snap").disabled=false;
+
 
     if(scan){
 
@@ -2250,7 +2587,9 @@ async function camera(scan){
 
     if(token!==session)return;
 
+
     stop();
+
 
     note(
 
@@ -2271,55 +2610,65 @@ async function camera(scan){
 }
 
 
-/* EXTRACT SERIAL NUMBER */
+/* ==========================================
+   EXTRACT EXACTLY 14 CHARACTER SERIAL
+========================================== */
 
 function ids(raw){
 
   const out=new Set();
 
+
   for(
 
-    let s of norm(raw)
-
-      .slice(0,1024)
+    const line of String(raw)
 
       .split(/[\r\n;,?&|]+/)
 
   ){
 
-    if(/^\s*MODEL\b/.test(s))continue;
+    const mark=
 
-    s=s.trim().replace(
+      /(?:^|\s)(?:S\/?N|SERIAL(?:\s*(?:NO\.?|NUMBER))?|IMEI[12]?)\s*[:=#\s]+/i
 
-      /^(?:S\/?N|SERIAL(?:\s*(?:NO\.?|NUMBER))?|IMEI[12]?)\s*[:=#\s]+/,
+      .exec(line);
 
-      ""
 
-    );
+    if(
 
-    for(
+      !mark &&
 
-      const v of [
-
-        s.replace(/\s+/g,""),
-
-        ...s.split(/[^A-Z0-9._/-]+/)
-
-      ]
+      /^\s*MODEL\b/i.test(line)
 
     ){
 
-      if(
+      continue;
 
-        v.length>=5 &&
+    }
 
-        validID(v) &&
 
-        !v.includes("//")
+    const value=mark
 
-      ){
+      ?line.slice(
 
-        out.add(v);
+        mark.index+mark[0].length
+
+      )
+
+      :line;
+
+
+    for(
+
+      const part of value
+
+        .split(/[^A-Za-z0-9]+/)
+
+    ){
+
+      if(validID(part)){
+
+        out.add(norm(part));
 
       }
 
@@ -2327,16 +2676,18 @@ function ids(raw){
 
   }
 
+
   return [...out];
 
 }
 
 
-/* LIVE SCANNER */
+/* LIVE CAMERA READING */
 
 async function readCamera(token){
 
   const c=document.createElement("canvas");
+
 
   const g=c.getContext("2d",{
 
@@ -2344,9 +2695,11 @@ async function readCamera(token){
 
   });
 
+
   const seen=new Set();
 
   const live=()=>session===token&&cam.open;
+
 
   let reader;
 
@@ -2358,7 +2711,9 @@ async function readCamera(token){
 
   let frames=0;
 
+
   warm().then(lib=>reader=lib);
+
 
   setTimeout(()=>{
 
@@ -2369,6 +2724,7 @@ async function readCamera(token){
     }
 
   },900);
+
 
   setTimeout(()=>{
 
@@ -2391,15 +2747,20 @@ async function readCamera(token){
 
     await sleep(105);
 
+
     if(!live())return;
+
 
     const w=video.videoWidth;
 
     const h=video.videoHeight;
 
+
     if(!w||!h)continue;
 
+
     const deep=++frames%4===0;
+
 
     c.width=Math.min(
 
@@ -2409,11 +2770,13 @@ async function readCamera(token){
 
     );
 
+
     c.height=Math.round(
 
       c.width*h*.5/(w*.94)
 
     );
+
 
     g.drawImage(
 
@@ -2435,10 +2798,11 @@ async function readCamera(token){
 
     );
 
+
     let codes=[];
 
 
-    /* BARCODE AND QR */
+    /* QR AND BARCODE SCANNING */
 
     if(reader){
 
@@ -2447,7 +2811,9 @@ async function readCamera(token){
         const hits=await reader.readBarcodes(
 
           g.getImageData(
+
             0,0,c.width,c.height
+
           ),
 
           {
@@ -2460,8 +2826,11 @@ async function readCamera(token){
 
         );
 
+
         codes=hits.flatMap(
+
           x=>ids(x.text)
+
         );
 
       }catch{
@@ -2472,14 +2841,16 @@ async function readCamera(token){
 
     }
 
+
     if(!live())return;
 
 
-    /* OCR READING */
+    /* PRINTED TEXT SCANNING */
 
     if(deep&&worker&&!reading){
 
       reading=true;
+
 
       worker.recognize(c)
 
@@ -2487,11 +2858,13 @@ async function readCamera(token){
 
           const lines=r.data.text.split(/\n/);
 
+
           const marked=lines.filter(
 
             l=>/\b(S\/?N|IMEI|SERIAL)\b/i.test(l)
 
           );
+
 
           const a=ids(
 
@@ -2499,17 +2872,15 @@ async function readCamera(token){
 
               .join("\n")
 
-          ).filter(
-
-            v=>/\d/.test(v)
-
           );
+
 
           text=a.filter(
 
             v=>prev.includes(v)
 
           );
+
 
           prev=a;
 
@@ -2525,8 +2896,11 @@ async function readCamera(token){
     const batch=[
 
       ...new Set([
+
         ...codes,
+
         ...text
+
       ])
 
     ].filter(
@@ -2538,7 +2912,9 @@ async function readCamera(token){
 
     if(!batch.length)continue;
 
+
     note("guide","Checking product…");
+
 
     const r=await api({
 
@@ -2548,16 +2924,18 @@ async function readCamera(token){
 
     });
 
+
     if(!live())return;
 
 
-    /* AUTOMATIC MATCH */
+    /* AUTOMATIC DATABASE MATCH */
 
     if(!r.ok||r.product){
 
       stop();
 
       rid="";
+
 
       result(
 
@@ -2575,12 +2953,13 @@ async function readCamera(token){
 
       );
 
+
       return;
 
     }
 
 
-    /* UNKNOWN SERIAL IS ALLOWED */
+    /* UNKNOWN 14 CHARACTER SERIAL ACCEPTED */
 
     note(
 
@@ -2590,15 +2969,18 @@ async function readCamera(token){
 
     );
 
+
     for(const id of batch){
 
       seen.add(id);
+
 
       const b=document.createElement("button");
 
       b.type="button";
 
       b.textContent="Use "+id;
+
 
       b.onclick=()=>{
 
@@ -2614,13 +2996,16 @@ async function readCamera(token){
 
       };
 
+
       const list=$("choices");
+
 
       if(list.childElementCount>=6){
 
         list.firstChild.remove();
 
       }
+
 
       list.append(b);
 
@@ -2631,9 +3016,9 @@ async function readCamera(token){
 }
 
 
-/* ===================================
-   SCRATCH CARD AND COUPON
-   =================================== */
+/* ==========================================
+   SCRATCH CARD
+========================================== */
 
 const foil=$("foil");
 
@@ -2643,9 +3028,11 @@ const fg=foil.getContext("2d",{
 
 });
 
+
 const ticket=$("ticket");
 
 const dl=$("download");
+
 
 let finger=null;
 
@@ -2660,11 +3047,13 @@ function show(id){
 
   $("stage").hidden=!id;
 
+
   for(const x of ["wait","scratch","prize"]){
 
     $(x).hidden=id!==x;
 
   }
+
 
   (id?$("stage"):form).scrollIntoView({
 
@@ -2684,8 +3073,21 @@ function valid(r){
     r.ok===true &&
 
     [
-      250,350,500,750,
-      1000,2000,3000
+
+      250,
+
+      350,
+
+      500,
+
+      750,
+
+      1000,
+
+      2000,
+
+      3000
+
     ].includes(r.reward) &&
 
     typeof r.coupon==="string" &&
@@ -2698,7 +3100,7 @@ function valid(r){
 }
 
 
-/* COUPON SESSION */
+/* SESSION STORAGE */
 
 function keep(){
 
@@ -2725,9 +3127,12 @@ function keep(){
 }
 
 
-/* MINT LUXURY IMAGES */
+/* ==========================================
+   EXISTING COUPON IMAGES
+========================================== */
 
 let mintJob;
+
 
 function loadMint(file,w,h){
 
@@ -2735,14 +3140,20 @@ function loadMint(file,w,h){
 
     const img=new Image();
 
+
     const timer=setTimeout(
+
       reject,
+
       15000
+
     );
+
 
     img.onload=()=>{
 
       clearTimeout(timer);
+
 
       if(
 
@@ -2762,6 +3173,7 @@ function loadMint(file,w,h){
 
     };
 
+
     img.onerror=()=>{
 
       clearTimeout(timer);
@@ -2769,6 +3181,7 @@ function loadMint(file,w,h){
       reject();
 
     };
+
 
     img.src="./"+file;
 
@@ -2813,17 +3226,18 @@ function mintArt(){
 
   }
 
+
   return mintJob;
 
 }
 
 
-/* PRELOAD FOR FAST REVEAL */
+/* PRELOAD COUPON GRAPHICS */
 
 mintArt();
 
 
-/* MINT SCRATCH SURFACE */
+/* SCRATCH SURFACE */
 
 function scratch(){
 
@@ -2832,6 +3246,7 @@ function scratch(){
     0,0,720,400
 
   );
+
 
   [
 
@@ -2851,15 +3266,13 @@ function scratch(){
 
   });
 
-  foil.style.filter="none";
 
   fg.globalCompositeOperation="source-over";
 
   fg.fillStyle=grad;
 
-  fg.fillRect(
-    0,0,720,400
-  );
+  fg.fillRect(0,0,720,400);
+
 
   fg.strokeStyle="#2c7461";
 
@@ -2867,9 +3280,8 @@ function scratch(){
 
   fg.lineWidth=2;
 
-  fg.strokeRect(
-    20,20,680,360
-  );
+  fg.strokeRect(20,20,680,360);
+
 
   fg.textAlign="center";
 
@@ -2877,17 +3289,15 @@ function scratch(){
 
   fg.font="bold italic 62px Arial";
 
-  fg.fillText(
-    "Scratch here",
-    360,
-    222
-  );
+  fg.fillText("Scratch here",360,222);
+
 
   fg.font="32px serif";
 
   fg.fillText("✦",360,128);
 
   fg.fillText("✦",360,300);
+
 
   fg.setLineDash([]);
 
@@ -2897,7 +3307,9 @@ function scratch(){
 
   fg.globalCompositeOperation="destination-out";
 
+
   show("scratch");
+
 
   foil.focus({
 
@@ -2908,7 +3320,7 @@ function scratch(){
 }
 
 
-/* SCRATCH WITH FINGER OR MOUSE */
+/* SCRATCH BY TOUCH OR MOUSE */
 
 function rub(e){
 
@@ -2922,11 +3334,14 @@ function rub(e){
 
   )return;
 
+
   const b=foil.getBoundingClientRect();
+
 
   const x=(e.clientX-b.left)*720/b.width;
 
   const y=(e.clientY-b.top)*400/b.height;
+
 
   fg.beginPath();
 
@@ -2936,21 +3351,23 @@ function rub(e){
 
   fg.stroke();
 
+
   last=[x,y];
+
 
   fg.beginPath();
 
-  fg.arc(
-    x,y,47,0,2*Math.PI
-  );
+  fg.arc(x,y,47,0,2*Math.PI);
 
   fg.fill();
+
 
   const pixels=fg.getImageData(
 
     0,0,720,400
 
   ).data;
+
 
   let count=0;
 
@@ -2972,6 +3389,7 @@ function rub(e){
 
   }
 
+
   if(count>850){
 
     reveal();
@@ -2979,6 +3397,7 @@ function rub(e){
   }
 
 }
+
 
 foil.onpointerdown=e=>{
 
@@ -2990,6 +3409,7 @@ foil.onpointerdown=e=>{
 
   )return;
 
+
   finger=e.pointerId;
 
   last=null;
@@ -3000,7 +3420,9 @@ foil.onpointerdown=e=>{
 
 };
 
+
 foil.onpointermove=rub;
+
 
 foil.onpointercancel=
 foil.onlostpointercapture=
@@ -3014,6 +3436,7 @@ foil.onpointerup=e=>{
 
 };
 
+
 foil.onkeydown=e=>{
 
   if(e.key==="Enter"||e.key===" "){
@@ -3026,6 +3449,7 @@ foil.onkeydown=e=>{
 
 };
 
+
 foil.onclick=e=>{
 
   if(e.detail===0){
@@ -3037,20 +3461,26 @@ foil.onclick=e=>{
 };
 
 
-/* ===================================
-   MINT LUXURY COUPON
-   2048 x 2048 HIGH RESOLUTION
-   =================================== */
+/* ==========================================
+   NEW MINT LUXURY COUPON
+   GENERATION DATE + PRODUCT + DEALER
+   HIGH RESOLUTION 2048 X 2048
+========================================== */
 
 function paintMint(bg,digits){
+
+  const r=receipt;
+
 
   ticket.width=2048;
 
   ticket.height=2048;
 
+
   const g=ticket.getContext("2d");
 
   const k=2048/1254;
+
 
   g.setTransform(
 
@@ -3058,12 +3488,117 @@ function paintMint(bg,digits){
 
   );
 
+
   g.imageSmoothingEnabled=true;
 
   g.imageSmoothingQuality="high";
 
 
-  /* ORIGINAL COUPON ARTWORK */
+  /* DRAW FITTED TEXT */
+
+  function text(
+
+    t,
+
+    x,
+
+    y,
+
+    size,
+
+    limit,
+
+    color="#053d2b",
+
+    align="center",
+
+    weight=700
+
+  ){
+
+    g.font=
+
+      weight+" "+size+"px Arial,sans-serif";
+
+    g.textAlign=align;
+
+    g.textBaseline="middle";
+
+    g.fillStyle=color;
+
+
+    g.fillText(
+
+      String(t),
+
+      x,
+
+      y,
+
+      limit
+
+    );
+
+  }
+
+
+  /* ROUNDED INFORMATION BOX */
+
+  function pill(
+
+    x,y,w,h,rad,fill,stroke
+
+  ){
+
+    g.beginPath();
+
+
+    if(g.roundRect){
+
+      g.roundRect(
+
+        x,y,w,h,rad
+
+      );
+
+    }else{
+
+      g.rect(x,y,w,h);
+
+    }
+
+
+    g.fillStyle=fill;
+
+    g.fill();
+
+
+    g.strokeStyle=stroke;
+
+    g.lineWidth=3;
+
+    g.stroke();
+
+  }
+
+
+  const green="#00472f";
+
+  const gold="#e9bd5a";
+
+  const cream="#fcfbf0";
+
+
+  g.fillStyle=cream;
+
+  g.fillRect(
+
+    0,0,1254,1254
+
+  );
+
+
+  /* ORIGINAL SAMSUNG GANPATI HEADER */
 
   g.drawImage(
 
@@ -3071,14 +3606,175 @@ function paintMint(bg,digits){
 
     0,0,
 
-    1254,1254
+    1254,318,
+
+    0,0,
+
+    1254,268
 
   );
 
 
-  /* GREEN GOLD 3D DIGITS */
+  /* CLEAN BACKGROUND WITHOUT OLD CASHBACK TEXT */
 
-  const glyph={
+  g.drawImage(
+
+    bg,
+
+    0,596,
+
+    697,285,
+
+    0,330,
+
+    809,468
+
+  );
+
+
+  /* ORIGINAL APPLIANCE IMAGE */
+
+  g.drawImage(
+
+    bg,
+
+    696,366,
+
+    558,585,
+
+    808,330,
+
+    446,468
+
+  );
+
+
+  /* ORIGINAL COUPON CODE FOOTER */
+
+  g.drawImage(
+
+    bg,
+
+    0,985,
+
+    1254,269,
+
+    0,985,
+
+    1254,269
+
+  );
+
+
+  /* SMOOTH BACKGROUND */
+
+  const blend=g.createLinearGradient(
+
+    0,263,0,364
+
+  );
+
+
+  [
+
+    "#fbfbf100",
+
+    "#fbfbf1",
+
+    "#f7faed",
+
+    "#f7faed00"
+
+  ].forEach((c,i)=>{
+
+    blend.addColorStop(
+
+      [0,.05,.69,1][i],
+
+      c
+
+    );
+
+  });
+
+
+  g.fillStyle=blend;
+
+  g.fillRect(
+
+    0,263,1254,101
+
+  );
+
+
+  /* NEW CASHBACK HEADING */
+
+  text(
+
+    "You've Got an Exclusive Cashback !",
+
+    627,
+
+    308,
+
+    53,
+
+    1080,
+
+    "#053a21",
+
+    "center",
+
+    900
+
+  );
+
+
+  /* GENERATION DATE TOP RIGHT */
+
+  if(r.issued){
+
+    pill(
+
+      936,
+
+      19,
+
+      300,
+
+      71,
+
+      30,
+
+      green,
+
+      gold
+
+    );
+
+
+    text(
+
+      r.issued,
+
+      1086,
+
+      56,
+
+      40,
+
+      265,
+
+      "#fff9df"
+
+    );
+
+  }
+
+
+  /* ORIGINAL GOLDEN 3D NUMBERS */
+
+  const parts={
 
     "₹":[63,74,306,437],
 
@@ -3097,45 +3793,50 @@ function paintMint(bg,digits){
   };
 
 
-  /* DYNAMIC REWARD AMOUNT */
+  const a=Array.from(
 
-  const parts=Array.from(
+    "₹"+r.reward,
 
-    "₹"+receipt.reward,
-
-    ch=>glyph[ch]
+    c=>parts[c]
 
   );
 
-  const total=parts.reduce(
 
-    (n,p)=>n+p[2]/p[3],
+  const sum=a.reduce(
+
+    (s,p)=>s+p[2]/p[3],
 
     0
 
   );
 
-  const h=parts.length===4
 
-    ?282
+  const h=a.length===4
 
-    :253;
+    ?294
 
-  const width=664;
+    :263;
 
-  let x=42;
+
+  let x=45;
+
 
   g.save();
 
-  g.shadowColor="rgba(50,42,6,.32)";
 
-  g.shadowOffsetY=9;
+  g.shadowColor="#62451355";
 
-  g.shadowBlur=10;
+  g.shadowBlur=12;
 
-  for(const p of parts){
+  g.shadowOffsetY=10;
 
-    const w=width*(p[2]/p[3])/total;
+
+  /* DRAW CASHBACK REWARD */
+
+  for(const p of a){
+
+    const w=717*p[2]/p[3]/sum;
+
 
     g.drawImage(
 
@@ -3145,7 +3846,7 @@ function paintMint(bg,digits){
 
       x,
 
-      894-h,
+      554-h/2,
 
       w,
 
@@ -3153,102 +3854,432 @@ function paintMint(bg,digits){
 
     );
 
+
     x+=w;
 
   }
 
+
   g.restore();
+
+
+  /* ==========================================
+     PRODUCT AND DEALER INFORMATION PANEL
+  ========================================== */
+
+  g.fillStyle=green;
+
+  g.fillRect(
+
+    0,798,1254,198
+
+  );
+
+
+  g.fillStyle=gold;
+
+  g.fillRect(
+
+    0,796,1254,4
+
+  );
+
+
+  pill(
+
+    30,
+
+    777,
+
+    1194,
+
+    237,
+
+    26,
+
+    "#fffef4",
+
+    gold
+
+  );
+
+
+  /* SHOW ONLY AVAILABLE MODEL AND CATEGORY */
+
+  const product=[
+
+    ["Model",r.model],
+
+    ["Category",r.catg]
+
+  ].filter(a=>a[1]);
+
+
+  const both=!!r.dealerName;
+
+
+  /* DIVIDER */
+
+  g.fillStyle="#d9c586";
+
+  g.fillRect(
+
+    658,
+
+    803,
+
+    2,
+
+    184
+
+  );
+
+
+  function label(s,x,y,w){
+
+    text(
+
+      s,
+
+      x,
+
+      y,
+
+      28,
+
+      w,
+
+      "#397063",
+
+      "left"
+
+    );
+
+  }
+
+
+  /* AUTOMATIC PRODUCT ALIGNMENT */
+
+  const y=product.length===2
+
+    ?812
+
+    :product.length
+
+      ?832
+
+      :865;
+
+
+  /* SERIAL ALWAYS VISIBLE */
+
+  label(
+
+    "IMEI / SERIAL NO.",
+
+    68,
+
+    y,
+
+    554
+
+  );
+
+
+  text(
+
+    r.serial||"—",
+
+    68,
+
+    y+50,
+
+    51,
+
+    550,
+
+    green,
+
+    "left"
+
+  );
+
+
+  /* MODEL AND CATEGORY IF MATCHED */
+
+  product.forEach(([name,value],i)=>{
+
+    text(
+
+      name,
+
+      68,
+
+      y+105+i*45,
+
+      32,
+
+      148,
+
+      "#397063",
+
+      "left"
+
+    );
+
+
+    text(
+
+      value,
+
+      230,
+
+      y+105+i*45,
+
+      37,
+
+      401,
+
+      green,
+
+      "left"
+
+    );
+
+  });
+
+
+  /* DEALER NAME IF MATCHED */
+
+  if(both){
+
+    label(
+
+      "DEALER NAME",
+
+      699,
+
+      812,
+
+      490
+
+    );
+
+
+    const nm=r.dealerName.trim();
+
+
+    if(nm.length<=22){
+
+      text(
+
+        nm,
+
+        699,
+
+        860,
+
+        43,
+
+        493,
+
+        green,
+
+        "left"
+
+      );
+
+    }else{
+
+      /* LONG DEALER NAME TWO LINES */
+
+      const mid=Math.floor(
+
+        nm.length/2
+
+      );
+
+
+      const cut=nm.lastIndexOf(
+
+        " ",
+
+        mid+4
+
+      );
+
+
+      const j=cut>=mid-6
+
+        ?cut
+
+        :mid;
+
+
+      text(
+
+        nm.slice(0,j),
+
+        699,
+
+        848,
+
+        33,
+
+        493,
+
+        green,
+
+        "left"
+
+      );
+
+
+      text(
+
+        nm.slice(j).trim(),
+
+        699,
+
+        882,
+
+        33,
+
+        493,
+
+        green,
+
+        "left"
+
+      );
+
+    }
+
+  }
+
+
+  /* DEALER MOBILE ALWAYS VISIBLE */
+
+  label(
+
+    "DEALER MOBILE",
+
+    699,
+
+    both?919:865,
+
+    490
+
+  );
+
+
+  const phone=r.dealerMobile
+
+    ?"+91 "+
+
+      r.dealerMobile.slice(0,5)+
+
+      " "+
+
+      r.dealerMobile.slice(5)
+
+    :"—";
+
+
+  text(
+
+    phone,
+
+    699,
+
+    both?966:915,
+
+    46,
+
+    492,
+
+    green,
+
+    "left"
+
+  );
 
 
   /* UNIQUE COUPON CODE */
 
-  const code=receipt.coupon;
+  text(
 
-  g.save();
-
-  g.font="900 100px Arial,Helvetica,sans-serif";
-
-  if("letterSpacing" in g){
-
-    g.letterSpacing="2px";
-
-  }
-
-  g.textAlign="center";
-
-  g.textBaseline="alphabetic";
-
-  const m=g.measureText(code);
-
-  const up=m.actualBoundingBoxAscent||73;
-
-  const down=m.actualBoundingBoxDescent||0;
-
-  g.translate(
+    r.coupon,
 
     627,
 
-    1174
+    1174,
+
+    81,
+
+    1125,
+
+    "#ffffff",
+
+    "center",
+
+    900
 
   );
 
-  g.scale(
-
-    1090/m.width,
-
-    63/(up+down)
-
-  );
-
-  g.shadowColor="#001d18aa";
-
-  g.shadowBlur=10;
-
-  g.shadowOffsetY=5;
-
-  g.fillStyle="#ffffff";
-
-  g.fillText(
-
-    code,
-
-    0,
-
-    (up-down)/2
-
-  );
-
-  g.restore();
 
   ticket.setAttribute(
 
     "aria-label",
 
-    "Congratulations! You’ve Got an Exclusive Discount! Cashback ₹"+
-    receipt.reward+
-    ". Coupon code "+
-    code
+    [
+
+      "You've Got an Exclusive Cashback !",
+
+      "₹"+r.reward,
+
+      r.issued,
+
+      r.serial,
+
+      r.model,
+
+      r.catg,
+
+      r.dealerName,
+
+      r.dealerMobile,
+
+      r.coupon
+
+    ].filter(Boolean).join(" · ")
 
   );
 
 }
 
 
-/* FULL SCREEN CELEBRATION */
+/* ==========================================
+   FULL SCREEN CELEBRATION
+========================================== */
 
 function celebrate(){
 
   if(
 
     matchMedia(
+
       "(prefers-reduced-motion: reduce)"
+
     ).matches ||
 
     !Element.prototype.animate
 
   )return;
 
+
   $("prize").classList.add("win");
+
 
   const colors=[
 
@@ -3264,24 +4295,35 @@ function celebrate(){
 
   ];
 
+
   for(let i=0;i<86;i++){
 
     const p=document.createElement("i");
 
     const x=Math.random()*126-63;
 
+
     p.style.cssText=
 
       "position:fixed;"+
+
       "pointer-events:none;"+
+
       "z-index:99;"+
+
       "left:50%;"+
+
       "top:48%;"+
+
       "width:8px;"+
+
       "height:15px;"+
+
       "background:"+colors[i%5];
 
+
     document.body.append(p);
+
 
     p.animate([
 
@@ -3296,9 +4338,13 @@ function celebrate(){
         transform:
 
           "translate("+
+
           x*.7+
+
           "vw,-"+
+
           Math.random()*52+
+
           "vh) rotate(210deg)",
 
         offset:.4
@@ -3310,7 +4356,9 @@ function celebrate(){
         transform:
 
           "translate("+
+
           x+
+
           "vw,56vh) rotate(660deg)",
 
         opacity:0
@@ -3328,13 +4376,17 @@ function celebrate(){
 }
 
 
-/* AUTO HOME AFTER 10 SECONDS */
+/* ==========================================
+   AUTOMATIC HOME AFTER DOWNLOAD
+========================================== */
 
 function home(){
 
   if(!deadline)return;
 
+
   clearTimeout(homeTimer);
+
 
   if(deadline>Date.now()){
 
@@ -3350,17 +4402,20 @@ function home(){
 
   }
 
+
   try{
 
     sessionStorage.removeItem(KEY);
 
   }catch{}
 
+
   if(dl.href?.startsWith("blob:")){
 
     URL.revokeObjectURL(dl.href);
 
   }
+
 
   history.scrollRestoration="manual";
 
@@ -3392,6 +4447,7 @@ addEventListener(
 
 );
 
+
 document.addEventListener(
 
   "visibilitychange",
@@ -3401,15 +4457,19 @@ document.addEventListener(
 );
 
 
-/* REVEAL COUPON */
+/* ==========================================
+   REVEAL FINAL COUPON
+========================================== */
 
 async function reveal(restore=false){
 
   if(!receipt||opened)return;
 
+
   opened=true;
 
   keep();
+
 
   if(restore){
 
@@ -3417,10 +4477,11 @@ async function reveal(restore=false){
 
   }
 
+
   const pair=await mintArt();
 
 
-  /* COUPON RECOVERY */
+  /* RECOVERY IF IMAGE CANNOT LOAD */
 
   if(!pair){
 
@@ -3428,24 +4489,35 @@ async function reveal(restore=false){
 
     ticket.hidden=true;
 
+
     const info=document.createElement("p");
+
 
     info.style.cssText=
 
       "color:white;"+
+
       "text-align:center;"+
+
       "padding:20px";
+
 
     info.textContent=
 
       "Cashback ₹"+
+
       receipt.reward+
+
       " · "+
+
       receipt.coupon;
+
 
     dl.before(info);
 
+
     dl.href=location.href;
+
 
     dl.onclick=e=>{
 
@@ -3455,20 +4527,24 @@ async function reveal(restore=false){
 
     };
 
+
     dl.textContent="Reload coupon";
 
     dl.hidden=false;
+
 
     return;
 
   }
 
 
-  /* FINAL COUPON */
+  /* DRAW NEW COUPON */
 
   paintMint(...pair);
 
+
   show("prize");
+
 
   if(!restore){
 
@@ -3477,11 +4553,12 @@ async function reveal(restore=false){
   }
 
 
-  /* HIGH QUALITY DOWNLOAD */
+  /* HIGH RESOLUTION PNG DOWNLOAD */
 
   ticket.toBlob(blob=>{
 
     dl.download=receipt.coupon+".png";
+
 
     dl.href=blob
 
@@ -3489,13 +4566,16 @@ async function reveal(restore=false){
 
       :ticket.toDataURL("image/png");
 
+
     dl.hidden=false;
+
 
     dl.focus({
 
       preventScroll:true
 
     });
+
 
     dl.onclick=async e=>{
 
@@ -3519,11 +4599,14 @@ async function reveal(restore=false){
 
         },0);
 
+
         return;
 
       }
 
+
       e.preventDefault();
+
 
       try{
 
@@ -3545,11 +4628,14 @@ async function reveal(restore=false){
 
         });
 
+
         const stream=await file.createWritable();
+
 
         await stream.write(blob);
 
         await stream.close();
+
 
         saved();
 
@@ -3557,7 +4643,11 @@ async function reveal(restore=false){
 
         if(err.name!=="AbortError"){
 
-          alert("Please retry the download.");
+          alert(
+
+            "Please retry the download."
+
+          );
 
         }
 
@@ -3570,13 +4660,14 @@ async function reveal(restore=false){
 }
 
 
-/* ===================================
-   FINAL FORM SUBMISSION
-   =================================== */
+/* ==========================================
+   FINAL SUBMISSION
+========================================== */
 
 form.onsubmit=async e=>{
 
   e.preventDefault();
+
 
   if(
 
@@ -3596,6 +4687,8 @@ form.onsubmit=async e=>{
   const serial=norm(sn.value);
 
 
+  /* CUSTOMER NAME */
+
   if(!/^\p{L}/u.test(customer)){
 
     return note(
@@ -3608,6 +4701,8 @@ form.onsubmit=async e=>{
 
   }
 
+
+  /* BILL AMOUNT */
 
   if(!(Number(amount)>0)){
 
@@ -3622,6 +4717,8 @@ form.onsubmit=async e=>{
   }
 
 
+  /* BILL REQUIRED */
+
   if(!invoice){
 
     return note(
@@ -3635,15 +4732,47 @@ form.onsubmit=async e=>{
   }
 
 
-  if(!validID(serial)){
+  /* EXACTLY 14 CHARACTER SERIAL REQUIRED */
+
+  if(!validID(sn.value)){
 
     return note(
 
       "info",
 
-      "Enter a valid IMEI or serial number.",
+      serialHelp,
 
       "bad"
+
+    );
+
+  }
+
+
+  /* CUSTOMER MOBILE REQUIRED */
+
+  if(!validPhone($("mobile").value)){
+
+    return note(
+
+      "msg",
+
+      "Check customer mobile number."
+
+    );
+
+  }
+
+
+  /* DEALER MOBILE REQUIRED */
+
+  if(!validPhone(dm.value)){
+
+    return note(
+
+      "msg",
+
+      "Enter a valid 10-digit dealer mobile number."
 
     );
 
@@ -3666,6 +4795,7 @@ form.onsubmit=async e=>{
 
         )[0]&15;
 
+
         return (
 
           c==="x"
@@ -3680,6 +4810,8 @@ form.onsubmit=async e=>{
 
   }
 
+
+  /* DATA TO GOOGLE SHEET */
 
   const data={
 
@@ -3711,18 +4843,19 @@ form.onsubmit=async e=>{
   lock(true);
 
 
-  /* SHOW ANIMATION */
+  /* START NEW REF AND WM ANIMATION */
 
   show("wait");
 
 
-  /* CHECK IMAGE AVAILABILITY */
+  /* CONFIRM GRAPHICS AVAILABILITY */
 
   if(!(await mintArt())){
 
     lock(false);
 
     show("");
+
 
     note(
 
@@ -3732,27 +4865,42 @@ form.onsubmit=async e=>{
 
     );
 
+
     $("msg").scrollIntoView({
 
       block:"nearest"
 
     });
 
+
     return;
 
   }
 
 
-  /* SAVE IN GOOGLE SHEET */
+  /* SAVE DETAILS */
 
   const r=await api(data);
 
 
-  if(!valid(r)){
+  /* CHECK CONFIRMED RESPONSE */
+
+  if(
+
+    !valid(r) ||
+
+    !r.issued ||
+
+    r.serial!==serial ||
+
+    r.dealerMobile!==dm.value
+
+  ){
 
     lock(false);
 
     show("");
+
 
     if(
 
@@ -3764,11 +4912,13 @@ form.onsubmit=async e=>{
 
     }
 
+
     if(r.tag==="DUPLICATE"){
 
       return result(serial,r);
 
     }
+
 
     note(
 
@@ -3780,18 +4930,20 @@ form.onsubmit=async e=>{
 
     );
 
+
     $("msg").scrollIntoView({
 
       block:"nearest"
 
     });
 
+
     return;
 
   }
 
 
-  /* ENTRY SUCCESSFULLY SAVED */
+  /* CONFIRMED ENTRY */
 
   receipt=r;
 
@@ -3801,12 +4953,17 @@ form.onsubmit=async e=>{
 
   form.reset();
 
+
+  /* ALLOW SCRATCH */
+
   scratch();
 
 };
 
 
-/* RESTORE COUPON ON REFRESH */
+/* ==========================================
+   RESTORE COUPON ON PAGE REFRESH
+========================================== */
 
 try{
 
@@ -3816,19 +4973,23 @@ try{
 
   );
 
+
   if(valid(state?.receipt)){
 
     receipt=state.receipt;
 
+
     if(state.opened){
 
       deadline=Number(state.deadline)||0;
+
 
       if(deadline){
 
         home();
 
       }
+
 
       if(
 
