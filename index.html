@@ -1,12 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
 
-<meta charset="utf-8">
+<meta charset="UTF-8">
 
 <meta name="viewport"
-content="width=device-width,initial-scale=1">
+content="width=device-width, initial-scale=1">
 
 <meta name="theme-color" content="#00584f">
 
@@ -14,21 +13,8 @@ content="width=device-width,initial-scale=1">
 Samsung × Ganpati | Refrigerator & Washing Machine
 </title>
 
-<link rel="preconnect"
-href="https://script.google.com">
-
-<link rel="preconnect"
-href="https://cdn.jsdelivr.net">
-
-<link rel="preconnect"
-href="https://fonts.googleapis.com">
-
-<link rel="preconnect"
-href="https://fonts.gstatic.com" crossorigin>
-
-<link
-href="https://fonts.googleapis.com/css2?family=Satisfy&display=swap"
-rel="stylesheet">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
 
 <style>
 
@@ -42,17 +28,15 @@ rel="stylesheet">
 
 body{
   margin:0;
-  color:#123d39;
+  color:#103c39;
   font:16px/1.4 system-ui,sans-serif;
 
   background:
-
     radial-gradient(
       ellipse at 99% 3%,
       #44e0c249,
       transparent 39%
     ),
-
     radial-gradient(
       130% 100% at 140% 136%,
       #05453e 80%,
@@ -60,7 +44,6 @@ body{
       #ffdc85 80.4%,
       transparent 80.65%
     ),
-
     linear-gradient(
       145deg,
       #012d31,
@@ -71,79 +54,67 @@ body{
   background-attachment:fixed;
 }
 
-body::before{
+body:before{
   content:"";
   position:fixed;
   inset:0;
   pointer-events:none;
 
-  background:repeating-radial-gradient(
-    ellipse 54% 78% at 116% -24%,
-    transparent 0 14px,
-    #c3fff820 15px,
-    transparent 16px 21px
-  );
+  background:
+    repeating-radial-gradient(
+      ellipse 54% 78% at 116% -24%,
+      transparent 0 14px,
+      #c3fff820 15px,
+      transparent 16px 21px
+    );
 
-  mask-image:linear-gradient(
-    225deg,
-    black,
-    transparent 45%
-  );
+  mask-image:
+    linear-gradient(
+      225deg,
+      black,
+      transparent 45%
+    );
 }
 
 main{
-  width:100%;
-  margin:0;
-  min-height:100svh;
-
   display:grid;
-
   grid-template-columns:
     minmax(0,56fr)
     minmax(414px,44fr);
-
-  position:relative;
   align-items:center;
+  min-height:100svh;
+  position:relative;
 }
 
 
-/* POSTER */
+/* HOMEPAGE POSTER */
 
 #poster{
   display:block;
   width:100%;
   height:auto;
-  margin:0;
+  pointer-events:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-user-drag:none;
 
   border-inline:6px solid;
 
-  border-image:linear-gradient(
-    155deg,
-    #058172,
-    #fff3bf,
-    #35d4c0,
-    #02594e,
-    #ffda79
-  ) 1;
-
-  pointer-events:none;
-  user-select:none;
-  -webkit-user-drag:none;
-  -webkit-touch-callout:none;
+  border-image:
+    linear-gradient(
+      155deg,
+      #058172,
+      #fff3bf,
+      #35d4c0,
+      #02594e,
+      #ffda79
+    ) 1;
 }
 
 
-/* FORM AND STAGE */
+/* FORM DESIGN */
 
-#form,#stage{
-  width:min(89%,530px);
-  margin:16px auto;
-
-  align-self:start;
-  position:sticky;
-
-  top:max(16px,calc(50svh - 400px));
-
+form,dialog,#stage{
   border-radius:24px;
 
   box-shadow:
@@ -151,62 +122,69 @@ main{
     0 0 0 5px #c5fff51f;
 }
 
-#form,dialog{
-  color:#103c39;
-
-  border:1px solid #ddfff4;
-
-  background:linear-gradient(
-    135deg,
-    #e0fcf6,
-    #fff 36%,
-    #f5fcf9 90%
-  );
+form,#stage{
+  position:sticky;
+  align-self:start;
+  top:max(16px,calc(50svh - 400px));
+  width:min(89%,530px);
+  margin:16px auto;
 }
 
-#form{
+form,dialog{
+  border:1px solid #ddfff4;
+  color:inherit;
   padding:24px 27px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #e0fcf6,
+      #fff 36%,
+      #f5fcf9
+    );
 }
 
 .brand{
   color:#00776b;
   font-weight:900;
-  font-size:13px;
   letter-spacing:.17em;
+  font-size:13px;
 }
 
 h1,h2{
-  font:bold italic clamp(32px,3vw,43px)/1.1 Arial;
+  margin:6px 0 4px;
+
+  font:bold italic
+    clamp(32px,3vw,43px)/1.1 Arial;
+
   letter-spacing:-.05em;
 }
 
-h1{
-  color:#073e39;
-  margin:6px 0 4px;
-}
-
-h1 em{
+em{
   color:#008578;
-}
-
-h2{
-  margin:0 0 15px;
 }
 
 .rf-category{
   color:#245e58;
   font-size:14px;
   font-weight:650;
-  margin:0 0 14px;
+  margin-bottom:14px;
 }
 
 .rf-art{
   position:absolute;
-  right:21px;
-  top:17px;
+  right:20px;
+  top:15px;
   width:21%;
-  max-width:110px;
-  pointer-events:none;
+}
+
+.rf-art svg,
+#spin svg{
+  display:block;
+  width:100%;
+  height:auto;
+  stroke:none;
+  overflow:visible;
 }
 
 label,.label{
@@ -214,7 +192,6 @@ label,.label{
   margin:13px 0 5px;
   font-size:14px;
   font-weight:700;
-  color:#103f3a;
 }
 
 small{
@@ -226,45 +203,34 @@ small{
   display:flex;
   align-items:center;
   min-height:46px;
+  min-width:0;
 
   border:1px solid #bbd7cf;
   border-radius:12px;
-
   padding:0 13px;
+
+  background:white;
   color:#055c54;
   font-weight:700;
-
   gap:9px;
-  min-width:0;
-}
-
-.box{
-  background:#ffffffed;
-}
-
-input{
-  width:100%;
-  min-width:0;
-  padding:10px 0;
-
-  border:0;
-  outline:0;
-
-  color:#112f30;
-  background:transparent;
-
-  font:400 16px system-ui;
-}
-
-input::placeholder{
-  color:#677e79;
 }
 
 .box:focus-within,
 button:focus-visible,
-#download:focus-visible{
-  outline:3px solid #21b99940;
+a:focus-visible{
+  outline:3px solid #21b99955;
   border-color:#058877;
+}
+
+input{
+  min-width:0;
+  width:100%;
+  padding:10px 0;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:#112f30;
+  font:400 16px system-ui;
 }
 
 .row{
@@ -276,21 +242,18 @@ button,#download{
   cursor:pointer;
   justify-content:center;
   flex:1;
-
   background:#eaf9f5;
-
   font:700 15px system-ui;
-
   text-decoration:none;
-  transition:.2s;
 }
 
-button:hover,#download:hover{
-  filter:brightness(.97);
+button:hover,
+#download:hover{
+  filter:brightness(.96);
 }
 
 button:disabled{
-  opacity:.54;
+  opacity:.55;
   cursor:default;
 }
 
@@ -312,40 +275,40 @@ svg{
 }
 
 #scan{
-  background:linear-gradient(
-    110deg,
-    #00897a,
-    #005e59
-  );
+  background:
+    linear-gradient(
+      110deg,
+      #00897a,
+      #005e59
+    );
 
   color:white;
   border:0;
 }
 
-#send{
-  width:100%;
-  min-height:52px;
-  margin-top:19px;
+#send,#download{
+  background:
+    linear-gradient(
+      105deg,
+      #ffc139,
+      #ffe18a,
+      #ffbb33
+    );
 
   color:#103d36;
+  border-color:#efb12d;
+  min-height:50px;
+}
 
-  background:linear-gradient(
-    105deg,
-    #ffc139,
-    #ffde74 50%,
-    #ffbb33
-  );
-
-  border:1px solid #efb12d;
-
-  box-shadow:
-    0 6px 16px #ce8e1838,
-    inset 0 1px #fff6b9;
-
+#send{
+  width:100%;
+  margin-top:18px;
+  box-shadow:0 6px 16px #ce8e1838;
   font-size:16px;
 }
 
-#send:active,#scan:active{
+#send:active,
+#scan:active{
   transform:scale(.985);
 }
 
@@ -356,7 +319,7 @@ svg{
 hr{
   border:0;
   border-top:1px solid #c8e1db;
-  margin:16px 0 0;
+  margin:15px 0 0;
 }
 
 p{
@@ -369,7 +332,7 @@ p{
   color:#006753;
   background:#ddf7ed;
   border-radius:10px;
-  padding:8px 11px;
+  padding:8px;
   font-weight:650;
 }
 
@@ -378,21 +341,12 @@ p{
   font-weight:700;
 }
 
-#info.bad{
-  background:#fff1ed;
-  border:1px solid #ffc6bc;
-  border-radius:10px;
-  padding:10px;
-}
 
-
-/* CAMERA */
+/* CAMERA AND SCANNER */
 
 dialog{
   width:min(95vw,480px);
   padding:18px;
-  border-radius:24px;
-  box-shadow:0 22px 55px #0005;
 }
 
 dialog::backdrop{
@@ -400,7 +354,8 @@ dialog::backdrop{
 }
 
 dialog h2{
-  font-size:26px;
+  font-size:25px;
+  margin:0 0 12px;
 }
 
 #view{
@@ -417,7 +372,7 @@ video{
   object-fit:contain;
 }
 
-#view.reading::after{
+#view.reading:after{
   content:"";
   position:absolute;
   inset:25% 3%;
@@ -432,10 +387,8 @@ video{
 #choices{
   display:grid;
   gap:6px;
-
   max-height:16svh;
   overflow:auto;
-
   margin:9px 0;
 }
 
@@ -444,33 +397,34 @@ video{
 }
 
 
-/* LOADING AND SCRATCH STAGE */
+/* REWARD SCREEN */
 
 #stage{
   width:min(89%,460px);
+
+  top:max(12px,calc(50svh - 270px));
+
   text-align:center;
   color:white;
   overflow:hidden;
 
   border:2px solid #ffdf92;
 
-  top:max(16px,calc(50svh - 267px));
-
-  background:radial-gradient(
-    ellipse at 50% 44%,
-    #108476,
-    #014d49 53%,
-    #012e31
-  );
+  background:
+    radial-gradient(
+      ellipse at 50% 44%,
+      #108476,
+      #014d49 53%,
+      #012e31
+    );
 }
 
-#stage:has(#wait:not([hidden])){
-  top:max(16px,calc(50svh - 198px));
+#wait,#scratch{
+  padding:36px 6%;
 }
 
-#wait{
-  padding:34px 18px 38px;
-}
+
+/* LOADING ANIMATION */
 
 #wait b{
   color:#d5fff4;
@@ -479,56 +433,108 @@ video{
 }
 
 #spin{
-  display:block;
   width:min(80%,292px);
   margin:22px auto 26px;
-  filter:drop-shadow(0 12px 16px #001c2080);
-  animation:float 2.5s ease-in-out infinite;
-}
-
-@keyframes float{
-  0%,100%{
-    transform:translateY(0);
-  }
-  50%{
-    transform:translateY(-7px);
-  }
 }
 
 #wait strong{
-  display:block;
   color:#fff4cd;
   font-size:19px;
 }
 
-#wait strong::after{
+#wait strong:after{
   content:"";
   display:block;
-  width:145px;
+
+  width:125px;
   height:4px;
+
   margin:15px auto 0;
   border-radius:6px;
 
-  background:linear-gradient(
-    90deg,
-    #55caba40 15%,
-    #ffda72,
-    #55caba40 85%
-  ) 0 0/210% 100%;
+  background:
+    linear-gradient(
+      90deg,
+      #55caba40 15%,
+      #ffda72,
+      #55caba40 85%
+    ) 0 0/210% 100%;
 
-  animation:rfLoad 1.45s infinite linear;
+  animation:loadbar 1.45s infinite linear;
 }
 
-@keyframes rfLoad{
+#spin .drum{
+  transform-origin:216px 138px;
+  animation:wash 2.9s ease-in-out infinite;
+}
+
+#spin .cold{
+  transform-origin:84px 63px;
+  animation:cool 2.6s ease-in-out infinite;
+}
+
+#spin .bubble{
+  animation:rise 2.4s ease-out infinite;
+}
+
+#spin .b2{
+  animation-delay:-.8s;
+}
+
+#spin .b3{
+  animation-delay:-1.6s;
+}
+
+#spin .flash{
+  animation:glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes loadbar{
   to{
     background-position:-210% 0;
   }
 }
 
-#scratch{
-  padding:40px 7%;
-  animation:pop .35s ease-out;
+@keyframes wash{
+  55%{
+    transform:rotate(410deg);
+  }
+  100%{
+    transform:rotate(360deg);
+  }
 }
+
+@keyframes cool{
+  50%{
+    transform:scale(1.15) rotate(60deg);
+  }
+}
+
+@keyframes rise{
+  0%{
+    opacity:0;
+    transform:translateY(15px);
+  }
+  25%{
+    opacity:1;
+  }
+  100%{
+    opacity:0;
+    transform:translate(10px,-45px);
+  }
+}
+
+@keyframes glow{
+  from{
+    opacity:.35;
+  }
+  to{
+    opacity:1;
+  }
+}
+
+
+/* SCRATCH CARD */
 
 #scratch h2{
   color:#ffdd82;
@@ -537,17 +543,17 @@ video{
 #rub{
   position:relative;
   overflow:hidden;
-
   margin:24px 0;
 
   border:3px solid #ffda83;
   border-radius:19px;
 
-  background:radial-gradient(
-    ellipse,
-    #0d8472,
-    #013630
-  );
+  background:
+    radial-gradient(
+      ellipse,
+      #0d8472,
+      #013630
+    );
 
   color:#ffdf80;
 }
@@ -572,63 +578,28 @@ canvas{
   touch-action:none;
 }
 
-#foil:focus-visible{
-  outline:4px solid #ffda71;
-  outline-offset:-7px;
-}
-
-
-/* EMERALD GOLD COUPON */
-
 #prize{
   background:#003c30;
-  overflow:hidden;
 }
 
 #ticket{
   width:100%;
-  height:auto;
   aspect-ratio:1;
   user-select:none;
 }
 
 #download{
-  color:#103d36;
-
-  background:linear-gradient(
-    105deg,
-    #ffca50,
-    #ffe397,
-    #ffc23a
-  );
-
-  border:1px solid #ffdf86;
-
   margin:14px;
-  min-height:52px;
-
-  font-size:16px;
-  font-weight:800;
-
-  box-shadow:0 5px 22px #ffc53a36;
 }
 
-#download:active{
-  transform:scale(.98);
-}
-
-.win{
-  animation:pop .55s cubic-bezier(.25,.82,.32,1.2);
+.win,#scratch{
+  animation:pop .5s cubic-bezier(.25,.82,.32,1.2);
 }
 
 @keyframes pop{
   from{
     opacity:0;
-    transform:scale(.78);
-  }
-  to{
-    opacity:1;
-    transform:scale(1);
+    transform:scale(.8);
   }
 }
 
@@ -637,28 +608,23 @@ canvas{
 
 @media(min-width:821px) and (max-height:840px){
 
-  #form{
+  form{
     padding:16px 23px;
     top:max(16px,calc(50svh - 362px));
   }
 
-  #form label,#form .label{
-    margin:8px 0 5px;
+  label,.label{
+    margin-top:8px;
   }
 
-  #form h1{
-    font-size:38px;
+  h1{
+    font-size:clamp(30px,3vw,38px);
     margin:3px 0;
   }
 
-  #form .rf-category{
+  .rf-category{
     margin-bottom:7px;
     font-size:13px;
-  }
-
-  .rf-art{
-    width:19%;
-    top:12px;
   }
 
   .box,button{
@@ -690,32 +656,31 @@ canvas{
     border-inline-width:4px;
   }
 
-  #form,#stage{
+  form,#stage{
+    flex:none;
     position:relative;
-    top:auto!important;
+    top:auto;
     align-self:center;
     width:min(94%,510px);
     margin:18px auto 24px;
   }
 
-  #form{
+  form{
     padding:20px 16px;
   }
 
   #stage{
     order:-1;
     max-width:460px;
-    scroll-margin-top:18px;
   }
 
-  #form .rf-category{
+  .rf-category{
     font-size:13px;
   }
 
   .rf-art{
     top:12px;
     right:12px;
-    width:19%;
   }
 
   button{
@@ -723,29 +688,24 @@ canvas{
     gap:5px;
   }
 
-  .box input{
-    font-size:16px;
-  }
-
 }
 
 @media(max-width:380px){
 
-  #form{
+  form{
     padding:17px 13px;
   }
 
-  #form h1{
-    font-size:29px;
+  h1{
+    font-size:27px;
   }
 
-  #form .rf-category{
+  .rf-category{
     font-size:12px;
   }
 
   .rf-art{
     width:17%;
-    top:14px;
   }
 
   #send{
@@ -756,11 +716,15 @@ canvas{
     gap:6px;
   }
 
+  .row button{
+    font-size:13px;
+  }
+
 }
 
 @media(prefers-reduced-motion:reduce){
 
-  *,*::before,*::after{
+  *,*:before,*:after{
     animation:none!important;
   }
 
@@ -768,11 +732,290 @@ canvas{
 
 </style>
 
+
+<script>
+
+/* REFRIGERATOR AND WASHING MACHINE ANIMATION */
+
+document.addEventListener("DOMContentLoaded",()=>{
+
+  function appliances(id){
+
+    return `
+
+    <svg viewBox="0 0 320 222"
+     aria-hidden="true"
+     focusable="false">
+
+      <defs>
+
+        <linearGradient id="${id}metal">
+
+          <stop stop-color="#cce8e4"/>
+
+          <stop offset=".3" stop-color="#ffffff"/>
+
+          <stop offset="1" stop-color="#afd7d1"/>
+
+        </linearGradient>
+
+        <linearGradient
+          id="${id}glass"
+          x2=".7"
+          y2="1">
+
+          <stop stop-color="#207d79"/>
+
+          <stop offset="1" stop-color="#002c36"/>
+
+        </linearGradient>
+
+      </defs>
+
+      <ellipse
+        cx="159"
+        cy="207"
+        rx="139"
+        ry="10"
+        fill="#002d3040"
+      />
+
+      <rect
+        x="32"
+        y="12"
+        width="112"
+        height="194"
+        rx="10"
+        fill="#34887f"
+      />
+
+      <rect
+        x="30"
+        y="10"
+        width="108"
+        height="193"
+        rx="9"
+        fill="url(#${id}metal)"
+        stroke="#438e87"
+      />
+
+      <path
+        d="M30 92H138"
+        stroke="#0c5d58"
+        stroke-width="5"
+      />
+
+      <path
+        d="M43 62V81M43 105V139"
+        stroke="#296e6c"
+        stroke-width="5"
+        stroke-linecap="round"
+      />
+
+      <rect
+        x="67"
+        y="24"
+        width="34"
+        height="5"
+        rx="2"
+        fill="#679d99"
+      />
+
+      <g class="cold"
+         stroke="#009587"
+         stroke-width="4"
+         stroke-linecap="round">
+
+        <path
+          id="${id}ice"
+          d="M84 45V81M78 50L84 56 90 50M78 76L84 70 90 76"
+        />
+
+        <use
+          href="#${id}ice"
+          transform="rotate(60 84 63)"
+        />
+
+        <use
+          href="#${id}ice"
+          transform="rotate(120 84 63)"
+        />
+
+      </g>
+
+      <rect
+        x="145" y="51"
+        width="146" height="155"
+        rx="12" fill="#20766e"
+      />
+
+      <rect
+        x="142" y="49"
+        width="144" height="154"
+        rx="11"
+        fill="url(#${id}metal)"
+        stroke="#438e87"
+      />
+
+      <rect
+        x="152" y="59"
+        width="124" height="23"
+        rx="6" fill="#073c42"
+      />
+
+      <rect
+        x="161" y="66"
+        width="27" height="7"
+        rx="2" fill="#93e7da"
+      />
+
+      <circle
+        cx="215" cy="70"
+        r="8" fill="#ecfffa"
+      />
+
+      <circle
+        cx="258" cy="70"
+        r="4"
+        fill="#ffd45d"
+        class="flash"
+      />
+
+      <circle
+        cx="216" cy="138"
+        r="51"
+        fill="#d7f5ee"
+        stroke="#79b0a8"
+        stroke-width="4"
+      />
+
+      <circle
+        cx="216" cy="138"
+        r="44"
+        fill="url(#${id}glass)"
+        stroke="#093944"
+        stroke-width="5"
+      />
+
+      <g class="drum">
+
+        <circle
+          cx="216"
+          cy="138"
+          r="36"
+          stroke="#54cbbe"
+          stroke-width="3"
+          stroke-dasharray="6 7"
+          fill="none"
+        />
+
+        <path
+          d="M183 135Q198 116 217 137T249 133A33 33 0 0 1 183 135"
+          fill="#28cbb6"
+        />
+
+        <path
+          d="M185 148Q199 137 216 148T247 150A33 33 0 0 1 185 148"
+          fill="#93f5e7"
+        />
+
+        <circle
+          cx="201" cy="118"
+          r="5" fill="#dbfffc"
+        />
+
+        <circle
+          cx="221" cy="124"
+          r="3" fill="#dbfffc"
+        />
+
+      </g>
+
+      <path
+        d="M188 118Q198 102 219 103"
+        stroke="white"
+        stroke-width="5"
+        stroke-linecap="round"
+        opacity=".64"
+        fill="none"
+      />
+
+      <g
+        fill="#ffe199"
+        stroke="#eeae34"
+        stroke-width="1.5"
+        class="flash">
+
+        <path
+          d="M186 3Q188 23 205 25Q188 28 186 46Q183 28 166 25Q183 23 186 3Z"
+        />
+
+        <path
+          d="M295 23L299 34L310 38L299 42L295 53L291 42L280 38L291 34Z"
+        />
+
+      </g>
+
+      <g
+        fill="#83eedb"
+        stroke="#f4fffe"
+        stroke-width="2">
+
+        <circle class="bubble"
+          cx="243" cy="28" r="8"/>
+
+        <circle class="bubble b2"
+          cx="300" cy="96" r="7"/>
+
+        <circle class="bubble b3"
+          cx="14" cy="116" r="6"/>
+
+      </g>
+
+    </svg>
+
+    `;
+
+  }
+
+  const heading=document.querySelector("#form h1");
+
+  if(heading){
+
+    heading.insertAdjacentHTML(
+
+      "afterend",
+
+      '<div class="rf-category">'+
+      'Refrigerator &amp; Washing Machine'+
+      '</div>'+
+
+      '<div class="rf-art" aria-hidden="true">'+
+      appliances("refTop")+
+      '</div>'
+
+    );
+
+  }
+
+  const loader=document.getElementById("spin");
+
+  if(loader){
+
+    loader.innerHTML=appliances("refLoad");
+
+  }
+
+});
+
+</script>
+
 </head>
 
 <body>
 
 <main>
+
 
 <!-- REF-WM POSTER -->
 
@@ -791,294 +1034,275 @@ canvas{
 
 <form id="form" autocomplete="off">
 
-<div class="brand">SAMSUNG</div>
+  <div class="brand">SAMSUNG</div>
 
-<h1>Scratch <em>&amp; Win</em></h1>
+  <h1>Scratch <em>&amp; Win</em></h1>
 
-<div class="rf-category">
-Refrigerator &amp; Washing Machine
-</div>
 
-<canvas
-  class="rf-art"
-  id="mini"
-  width="340"
-  height="280"
-  aria-hidden="true"
-></canvas>
+  <label for="customer">Customer Name</label>
 
+  <div class="box">
 
-<!-- CUSTOMER NAME -->
+    <input
+      id="customer"
+      placeholder="Enter customer name"
+      maxlength="100"
+      required
+    >
 
-<label for="customer">
-Customer Name
-</label>
+  </div>
 
-<div class="box">
 
-<input
-  id="customer"
-  placeholder="Enter customer name"
-  maxlength="100"
-  required
->
+  <label for="mobile">Customer Mobile Number</label>
 
-</div>
+  <div class="box">
 
+    +91
 
-<!-- CUSTOMER MOBILE -->
+    <input
+      type="tel"
+      id="mobile"
+      inputmode="numeric"
+      pattern="[6-9][0-9]{9}"
+      maxlength="10"
+      placeholder="10-digit mobile number"
+      required
+    >
 
-<label for="mobile">
-Customer Mobile Number
-</label>
+  </div>
 
-<div class="box">
 
-+91
+  <label for="amount">Bill Amount</label>
 
-<input
-  type="tel"
-  id="mobile"
-  inputmode="numeric"
-  pattern="[6-9][0-9]{9}"
-  maxlength="10"
-  placeholder="10-digit mobile number"
-  required
->
+  <div class="box">
 
-</div>
+    ₹
 
+    <input
+      id="amount"
+      inputmode="decimal"
+      pattern="[0-9]{1,9}([.][0-9]{1,2})?"
+      placeholder="Enter bill amount"
+      required
+    >
 
-<!-- BILL AMOUNT -->
+  </div>
 
-<label for="amount">
-Bill Amount
-</label>
 
-<div class="box">
+  <div class="label">Upload Bill Photo</div>
 
-₹
+  <div class="row">
 
-<input
-  id="amount"
-  inputmode="decimal"
-  pattern="[0-9]{1,9}([.][0-9]{1,2})?"
-  placeholder="Enter bill amount"
-  required
->
+    <img
+      id="thumb"
+      hidden
+      alt="Bill selected"
+    >
 
-</div>
+    <button type="button" id="take">
 
+      <svg viewBox="0 0 24 24">
 
-<!-- BILL PHOTO -->
+        <path d="M3 7h4l2-3h6l2 3h4v13H3Z"/>
 
-<div class="label">
-Upload Bill Photo
-</div>
+        <circle cx="12" cy="13" r="4"/>
 
-<div class="row">
+      </svg>
 
-<img id="thumb" hidden alt="Bill selected">
+      Camera
 
-<button type="button" id="take">
+    </button>
 
-<svg viewBox="0 0 24 24">
-<path d="M3 7h4l2-3h6l2 3h4v13H3Z"/>
-<circle cx="12" cy="13" r="4"/>
-</svg>
+    <button type="button" id="choose">
 
-Camera
+      <svg viewBox="0 0 24 24">
 
-</button>
+        <rect
+          x="3" y="3"
+          width="18" height="18"
+          rx="3"
+        />
 
-<button type="button" id="choose">
+        <path d="m3 17 6-6 4 4 3-3 5 5"/>
 
-<svg viewBox="0 0 24 24">
-<rect x="3" y="3" width="18" height="18" rx="3"/>
-<path d="m3 17 6-6 4 4 3-3 5 5"/>
-<circle cx="15" cy="8" r="1"/>
-</svg>
+        <circle cx="15" cy="8" r="1"/>
 
-Gallery
+      </svg>
 
-</button>
+      Gallery
 
-<input
-  type="file"
-  id="live"
-  accept="image/*"
-  capture="environment"
-  hidden
->
+    </button>
 
-<input
-  type="file"
-  id="pick"
-  accept="image/*"
-  hidden
->
+    <input
+      type="file"
+      id="live"
+      accept="image/*"
+      capture="environment"
+      hidden
+    >
 
-</div>
+    <input
+      type="file"
+      id="pick"
+      accept="image/*"
+      hidden
+    >
 
+  </div>
 
-<!-- SERIAL NUMBER -->
 
-<label for="serial">
-IMEI / Serial Number
-</label>
+  <!-- REQUIRED SERIAL NUMBER -->
 
-<div class="box">
+  <label for="serial">IMEI / Serial Number</label>
 
-<input
-  id="serial"
-  maxlength="64"
-  placeholder="Scan or enter number"
-  autocapitalize="characters"
-  spellcheck="false"
-  required
->
+  <div class="box">
 
-</div>
+    <input
+      id="serial"
+      maxlength="64"
+      placeholder="Scan or enter number"
+      autocapitalize="characters"
+      spellcheck="false"
+      required
+    >
 
-<div class="row" id="checks">
+  </div>
 
-<button type="button" id="check">
-Check
-</button>
 
-<button type="button" id="scan">
+  <div class="row" id="checks">
 
-<svg viewBox="0 0 24 24">
-<path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5M7 8v8M11 8v8M14 8v8M17 8v8"/>
-</svg>
+    <button type="button" id="check">
+      Check
+    </button>
 
-Scan
+    <button type="button" id="scan">
 
-</button>
+      <svg viewBox="0 0 24 24">
 
-</div>
+        <path
+          d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5M7 8v8M11 8v8M14 8v8M17 8v8"
+        />
 
-<p id="info" role="status"></p>
+      </svg>
 
-<hr>
+      Scan
 
+    </button>
 
-<!-- OPTIONAL DEALER MOBILE -->
+  </div>
 
-<label for="dealer">
+  <p id="info" role="status"></p>
 
-Dealer Mobile No.
+  <hr>
 
-<small>(Optional)</small>
 
-</label>
+  <!-- OPTIONAL DEALER MOBILE -->
 
-<div class="box">
+  <label for="dealer">
 
-+91
+    Dealer Mobile No.
 
-<input
-  id="dealer"
-  type="tel"
-  inputmode="numeric"
-  pattern="[6-9][0-9]{9}"
-  maxlength="10"
-  placeholder="Dealer mobile number"
->
+    <small>(Optional)</small>
 
-</div>
+  </label>
 
-<p id="dealerName" role="status"></p>
+  <div class="box">
 
+    +91
 
-<!-- SUBMIT -->
+    <input
+      id="dealer"
+      type="tel"
+      inputmode="numeric"
+      pattern="[6-9][0-9]{9}"
+      maxlength="10"
+      placeholder="Dealer mobile number"
+    >
 
-<button id="send" type="submit">
+  </div>
 
-Submit &amp; Get Scratch Card
+  <p id="dealerName" role="status"></p>
 
-</button>
 
-<p id="msg" role="alert"></p>
+  <button id="send">
+
+    Submit &amp; Get Scratch Card
+
+  </button>
+
+  <p id="msg" role="alert"></p>
 
 </form>
 
 
-<!-- LOADING -->
+<!-- LOADING AND REWARD SECTION -->
 
 <section id="stage" hidden>
 
-<div id="wait" role="status" hidden>
+  <div id="wait" role="status" hidden>
 
-<b>SAMSUNG</b>
+    <b>SAMSUNG</b>
 
-<canvas
-  id="spin"
-  width="340"
-  height="280"
-  aria-hidden="true"
-></canvas>
+    <div id="spin" aria-hidden="true"></div>
 
-<strong>Loading…</strong>
+    <strong>Loading…</strong>
 
-</div>
+  </div>
 
 
-<!-- SCRATCH CARD -->
+  <div id="scratch" hidden>
 
-<div id="scratch" hidden>
+    <h2>Scratch &amp; Win</h2>
 
-<h2>Scratch &amp; Win</h2>
+    <div id="rub">
 
-<div id="rub">
+      <div id="under" aria-hidden="true">
+        ✦ ₹ ✦
+      </div>
 
-<div id="under" aria-hidden="true">
-✦ ₹ ✦
-</div>
+      <canvas
+        id="foil"
+        width="720"
+        height="400"
+        tabindex="0"
+        role="button"
+        aria-label="Scratch or press Enter to reveal your reward"
+      ></canvas>
 
-<canvas
-  id="foil"
-  width="720"
-  height="400"
-  tabindex="0"
-  role="button"
-  aria-label="Scratch or press Enter to reveal your reward"
-></canvas>
+    </div>
 
-</div>
+    Drag across the card to reveal your cashback
 
-Drag across the card to reveal your cashback
-
-</div>
+  </div>
 
 
-<!-- FINAL COUPON -->
+  <!-- FINAL MINT LUXURY COUPON -->
 
-<div id="prize" hidden>
+  <div id="prize" hidden>
 
-<canvas
-  id="ticket"
-  width="2048"
-  height="2048"
-  role="img"
-></canvas>
+    <canvas
+      id="ticket"
+      width="2048"
+      height="2048"
+      role="img"
+    ></canvas>
 
-<a id="download" hidden>
+    <a id="download" hidden>
 
-<svg viewBox="0 0 24 24">
+      <svg viewBox="0 0 24 24">
 
-<path
-  d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"
-  stroke-linecap="round"
-/>
+        <path
+          d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"
+          stroke-linecap="round"
+        />
 
-</svg>
+      </svg>
 
-Download Coupon
+      Download Coupon
 
-</a>
+    </a>
 
-</div>
+  </div>
 
 </section>
 
@@ -1089,32 +1313,32 @@ Download Coupon
 
 <dialog id="cam" aria-labelledby="title">
 
-<h2 id="title"></h2>
+  <h2 id="title"></h2>
 
-<div id="view">
+  <div id="view">
 
-<video
-  id="video"
-  muted
-  playsinline
-  autoplay
-></video>
+    <video
+      id="video"
+      muted
+      playsinline
+      autoplay
+    ></video>
 
-</div>
+  </div>
 
-<p id="guide" role="status"></p>
+  <p id="guide" role="status"></p>
 
-<div id="choices"></div>
+  <div id="choices"></div>
 
-<div class="row">
+  <div class="row">
 
-<button id="cancel" type="button">
-Cancel
-</button>
+    <button type="button" id="cancel">
+      Cancel
+    </button>
 
-<button id="snap" type="button"></button>
+    <button type="button" id="snap"></button>
 
-</div>
+  </div>
 
 </dialog>
 
@@ -1124,9 +1348,9 @@ Cancel
 "use strict";
 
 
-/* ==========================================
-   EXISTING REF-WM WEB APP URL
-========================================== */
+/* ===================================
+   REF-WM GOOGLE APPS SCRIPT URL
+   =================================== */
 
 const API="https://script.google.com/macros/s/AKfycbybDtOAC3IeX-mVIZ4mFguRkxMmNS3WKlVewohW9VsYlgD2cOjde0WXZpWpqj_jPoLW/exec";
 
@@ -1135,12 +1359,16 @@ const KEY="REF-WM-2027-V5:"+location.pathname;
 const $=id=>document.getElementById(id);
 
 const form=$("form");
+
 const sn=$("serial");
+
 const dm=$("dealer");
+
 const cam=$("cam");
+
 const video=$("video");
 
-const norm=x=>String(x??"").trim().toUpperCase();
+const norm=x=>x.trim().toUpperCase();
 
 const validID=s=>
   /^[A-Z0-9][A-Z0-9._/-]{0,63}$/.test(s);
@@ -1162,26 +1390,13 @@ let dt;
 let session=0;
 let worker;
 
-let scriptFont=false;
-
-if(document.fonts){
-
-  document.fonts.load('100px "Satisfy"')
-    .then(fonts=>{
-      scriptFont=fonts.length>0;
-    })
-    .catch(()=>{});
-
-}
-
-
-/* BASIC FUNCTIONS */
 
 function note(id,text="",cls=""){
 
   const p=$(id);
 
   p.textContent=text;
+
   p.className=cls;
 
 }
@@ -1192,7 +1407,9 @@ function lock(on){
   busy=on;
 
   for(const el of form.elements){
+
     el.disabled=on;
+
   }
 
   $("send").disabled=on||blocked;
@@ -1200,9 +1417,7 @@ function lock(on){
 }
 
 
-/* ==========================================
-   GOOGLE APPS SCRIPT CONNECTION
-========================================== */
+/* GOOGLE SHEET API */
 
 async function api(data){
 
@@ -1211,8 +1426,11 @@ async function api(data){
   const save=data.action==="submit";
 
   const t=setTimeout(
+
     ()=>ctl.abort(),
+
     save?75000:22000
+
   );
 
   try{
@@ -1226,12 +1444,17 @@ async function api(data){
       signal:ctl.signal,
 
       headers:{
+
         "Content-Type":"text/plain;charset=UTF-8"
+
       },
 
       body:JSON.stringify({
+
         version:5,
+
         ...data
+
       })
 
     });
@@ -1239,7 +1462,9 @@ async function api(data){
     const r=await res.json();
 
     if(!res.ok||r.version!==5){
+
       throw Error();
+
     }
 
     return r;
@@ -1251,7 +1476,9 @@ async function api(data){
       ok:false,
 
       error:save
+
         ?"Save not confirmed. Retry with the same details."
+
         :"Connection failed. Please try again."
 
     };
@@ -1282,34 +1509,28 @@ dm.oninput=()=>{
       const r=await api({
 
         action:"dealer",
+
         dealerMobile:n
 
       });
 
-      if(n!==dm.value)return;
+      if(n===dm.value){
 
-      if(r.ok){
+        note(
 
-        if(r.name){
+          "dealerName",
 
-          note(
-            "dealerName",
-            "Dealer · "+r.name,
-            "good"
-          );
+          r.ok
 
-        }else{
+            ?(r.name
+              ?"Dealer · "+r.name
+              :"Dealer not listed. You can continue.")
 
-          note(
-            "dealerName",
-            "Dealer not listed. You can continue."
-          );
+            :r.error,
 
-        }
+          r.name?"good":""
 
-      }else{
-
-        note("dealerName",r.error);
+        );
 
       }
 
@@ -1320,9 +1541,7 @@ dm.oninput=()=>{
 };
 
 
-/* ==========================================
-   SERIAL NUMBER VALIDATION
-========================================== */
+/* SERIAL CHECK */
 
 function resetCheck(){
 
@@ -1344,7 +1563,17 @@ function result(id,r){
   resetCheck();
 
   if(!r.ok&&r.tag!=="DUPLICATE"){
-    return note("info",r.error,"bad");
+
+    return note(
+
+      "info",
+
+      r.error,
+
+      "bad"
+
+    );
+
   }
 
   sn.value=id;
@@ -1356,13 +1585,19 @@ function result(id,r){
     $("send").disabled=true;
 
     note(
+
       "info",
+
       "DUPLICATE IMEI OR SR NO",
+
       "bad"
+
     );
 
     $("info").scrollIntoView({
+
       block:"center"
+
     });
 
     return;
@@ -1371,23 +1606,20 @@ function result(id,r){
 
   const p=r.product;
 
-  if(p){
+  note(
 
-    note(
-      "info",
-      "Model · "+(p.model||"—")+
-      " | Category · "+(p.catg||"—"),
-      "good"
-    );
+    "info",
 
-  }else{
+    p
 
-    note(
-      "info",
-      "Not listed. You can use this number."
-    );
+      ?"Model · "+(p.model||"—")+
+       "  |  Category · "+(p.catg||"—")
 
-  }
+      :"Not listed. You can use this number.",
+
+    p?"good":""
+
+  );
 
 }
 
@@ -1405,9 +1637,13 @@ async function check(){
   if(!validID(id)){
 
     return note(
+
       "info",
+
       "Scan or enter a valid serial number.",
+
       "bad"
+
     );
 
   }
@@ -1417,12 +1653,15 @@ async function check(){
   const r=await api({
 
     action:"lookup",
+
     ids:[id]
 
   });
 
   if(v===seq&&id===norm(sn.value)){
+
     result(id,r);
+
   }
 
 }
@@ -1440,7 +1679,6 @@ sn.oninput=()=>{
 
 };
 
-
 sn.onkeydown=e=>{
 
   if(e.key==="Enter"){
@@ -1453,9 +1691,7 @@ sn.onkeydown=e=>{
 
 };
 
-
 $("check").onclick=check;
-
 
 form.oninput=()=>{
 
@@ -1466,9 +1702,7 @@ form.oninput=()=>{
 };
 
 
-/* ==========================================
-   AUTOMATIC BILL PHOTO COMPRESSION
-========================================== */
+/* AUTOMATIC BILL PHOTO COMPRESSION */
 
 function bill(img){
 
@@ -1486,35 +1720,45 @@ function bill(img){
   );
 
   c.width=Math.round(w*k);
+
   c.height=Math.round(h*k);
 
   const g=c.getContext("2d");
 
   g.fillStyle="white";
 
-  g.fillRect(0,0,c.width,c.height);
-
-  g.drawImage(
-    img,
-    0,
-    0,
-    c.width,
-    c.height
+  g.fillRect(
+    0,0,c.width,c.height
   );
 
-  let url=c.toDataURL("image/jpeg",.85);
+  g.drawImage(
+    img,0,0,c.width,c.height
+  );
+
+  let url=c.toDataURL(
+    "image/jpeg",
+    .85
+  );
 
   if(url.length>1000000){
 
-    url=c.toDataURL("image/jpeg",.73);
+    url=c.toDataURL(
+      "image/jpeg",
+      .73
+    );
 
   }
 
   if(
-    !url.startsWith("data:image/jpeg;base64,")||
+
+    !url.startsWith("data:image/jpeg;base64,") ||
+
     url.length>6990508
+
   ){
+
     throw Error();
+
   }
 
   invoice=url.split(",")[1];
@@ -1541,8 +1785,11 @@ function clearBill(){
 }
 
 
-$("choose").onclick=()=>$("pick").click();
+$("choose").onclick=()=>{
 
+  $("pick").click();
+
+};
 
 $("take").onclick=()=>{
 
@@ -1572,13 +1819,19 @@ for(const input of [$("live"),$("pick")]){
     clearBill();
 
     if(
-      f.size>25*1024*1024||
+
+      f.size>25*1024*1024 ||
+
       !/^image\/(jpeg|png|webp|heic|heif)$/i.test(f.type)
+
     ){
 
       return note(
+
         "msg",
-        "Select a supported photo under 25 MB."
+
+        "Select a photo under 25 MB."
+
       );
 
     }
@@ -1600,8 +1853,11 @@ for(const input of [$("live"),$("pick")]){
     }catch{
 
       note(
+
         "msg",
+
         "Choose a clear JPG or PNG bill photo."
+
       );
 
     }finally{
@@ -1617,9 +1873,9 @@ for(const input of [$("live"),$("pick")]){
 }
 
 
-/* ==========================================
-   QR, BARCODE AND OCR LIBRARIES
-========================================== */
+/* ===================================
+   QR / BARCODE / TEXT SCANNER
+   =================================== */
 
 const cdn="https://cdn.jsdelivr.net/npm/";
 
@@ -1653,7 +1909,6 @@ function load(src,hash){
 
 let ready;
 
-
 function warm(){
 
   if(!ready){
@@ -1675,7 +1930,9 @@ function warm(){
       await ZXingWASM.prepareZXingModule({
 
         overrides:{
+
           locateFile:n=>zx+"reader/"+n
+
         },
 
         fireImmediately:true
@@ -1698,6 +1955,8 @@ function warm(){
 
 }
 
+
+/* PRINTED SERIAL NUMBER READING */
 
 async function initText(token){
 
@@ -1764,15 +2023,14 @@ async function initText(token){
 }
 
 
-/* CAMERA STOP */
+/* STOP CAMERA */
 
 function stop(){
 
   session++;
 
-  video.srcObject?.getTracks().forEach(
-    t=>t.stop()
-  );
+  video.srcObject?.getTracks()
+    .forEach(t=>t.stop());
 
   video.srcObject=null;
 
@@ -1784,7 +2042,11 @@ function stop(){
 
   }
 
-  if(cam.open)cam.close();
+  if(cam.open){
+
+    cam.close();
+
+  }
 
 }
 
@@ -1801,32 +2063,44 @@ cam.oncancel=e=>{
 
 addEventListener("pagehide",stop);
 
-document.addEventListener("visibilitychange",()=>{
+document.addEventListener(
 
-  if(document.hidden&&cam.open){
-    stop();
+  "visibilitychange",
+
+  ()=>{
+
+    if(document.hidden&&cam.open){
+
+      stop();
+
+    }
+
   }
 
-});
-
+);
 
 sn.onfocus=warm;
 
 $("scan").onclick=()=>camera(true);
 
 
-/* ==========================================
-   LIVE CAMERA
-========================================== */
+/* OPEN CAMERA */
 
 async function camera(scan){
 
   if(
-    !cam.showModal||
+
+    !cam.showModal ||
+
     !navigator.mediaDevices?.getUserMedia
+
   ){
 
-    if(!scan)return $("live").click();
+    if(!scan){
+
+      return $("live").click();
+
+    }
 
     sn.focus();
 
@@ -1856,7 +2130,10 @@ async function camera(scan){
 
   $("choices").replaceChildren();
 
-  $("view").classList.toggle("reading",scan);
+  $("view").classList.toggle(
+    "reading",
+    scan
+  );
 
   note(
 
@@ -1871,7 +2148,9 @@ async function camera(scan){
     "guide",
 
     scan
+
       ?"Center the serial barcode, QR or printed S/N."
+
       :"Fit the full bill in the frame."
 
   );
@@ -1899,8 +2178,11 @@ async function camera(scan){
         clearBill();
 
         note(
+
           "msg",
+
           "Please retake the bill photo."
+
         );
 
       }
@@ -1917,31 +2199,34 @@ async function camera(scan){
 
   try{
 
-    const stream=await navigator.mediaDevices.getUserMedia({
+    const stream=await navigator.mediaDevices
+      .getUserMedia({
 
-      video:{
+        video:{
 
-        facingMode:{
-          ideal:"environment"
+          facingMode:{
+            ideal:"environment"
+          },
+
+          width:{
+            ideal:1920
+          },
+
+          height:{
+            ideal:1080
+          }
+
         },
 
-        width:{
-          ideal:1920
-        },
+        audio:false
 
-        height:{
-          ideal:1080
-        }
-
-      },
-
-      audio:false
-
-    });
+      });
 
     if(token!==session){
 
-      stream.getTracks().forEach(t=>t.stop());
+      stream.getTracks().forEach(
+        t=>t.stop()
+      );
 
       return;
 
@@ -1972,7 +2257,9 @@ async function camera(scan){
       scan?"info":"msg",
 
       scan
+
         ?"Allow camera access or enter the number manually."
+
         :"Allow camera access or use Gallery.",
 
       "bad"
@@ -1984,16 +2271,20 @@ async function camera(scan){
 }
 
 
-/* EXTRACT SERIAL NUMBERS */
+/* EXTRACT SERIAL NUMBER */
 
 function ids(raw){
 
   const out=new Set();
 
   for(
+
     let s of norm(raw)
+
       .slice(0,1024)
+
       .split(/[\r\n;,?&|]+/)
+
   ){
 
     if(/^\s*MODEL\b/.test(s))continue;
@@ -2006,18 +2297,26 @@ function ids(raw){
 
     );
 
-    for(const v of [
+    for(
 
-      s.replace(/\s+/g,""),
+      const v of [
 
-      ...s.split(/[^A-Z0-9._/-]+/)
+        s.replace(/\s+/g,""),
 
-    ]){
+        ...s.split(/[^A-Z0-9._/-]+/)
+
+      ]
+
+    ){
 
       if(
-        v.length>=5&&
-        validID(v)&&
+
+        v.length>=5 &&
+
+        validID(v) &&
+
         !v.includes("//")
+
       ){
 
         out.add(v);
@@ -2033,14 +2332,16 @@ function ids(raw){
 }
 
 
-/* FAST CONTINUOUS SCANNING */
+/* LIVE SCANNER */
 
 async function readCamera(token){
 
   const c=document.createElement("canvas");
 
   const g=c.getContext("2d",{
+
     willReadFrequently:true
+
   });
 
   const seen=new Set();
@@ -2062,7 +2363,9 @@ async function readCamera(token){
   setTimeout(()=>{
 
     if(live()){
+
       initText(token).catch(()=>{});
+
     }
 
   },900);
@@ -2072,13 +2375,17 @@ async function readCamera(token){
     if(live()&&!reader&&!worker){
 
       note(
+
         "guide",
+
         "Scanner unavailable. Enter the number manually."
+
       );
 
     }
 
   },12000);
+
 
   while(live()){
 
@@ -2095,12 +2402,17 @@ async function readCamera(token){
     const deep=++frames%4===0;
 
     c.width=Math.min(
+
       deep?1400:800,
+
       Math.round(.94*w)
+
     );
 
     c.height=Math.round(
+
       c.width*h*.5/(w*.94)
+
     );
 
     g.drawImage(
@@ -2108,20 +2420,25 @@ async function readCamera(token){
       video,
 
       w*.03,
+
       h*.25,
 
       w*.94,
+
       h*.5,
 
-      0,
-      0,
+      0,0,
 
       c.width,
+
       c.height
 
     );
 
     let codes=[];
+
+
+    /* BARCODE AND QR */
 
     if(reader){
 
@@ -2129,7 +2446,9 @@ async function readCamera(token){
 
         const hits=await reader.readBarcodes(
 
-          g.getImageData(0,0,c.width,c.height),
+          g.getImageData(
+            0,0,c.width,c.height
+          ),
 
           {
 
@@ -2141,7 +2460,9 @@ async function readCamera(token){
 
         );
 
-        codes=hits.flatMap(x=>ids(x.text));
+        codes=hits.flatMap(
+          x=>ids(x.text)
+        );
 
       }catch{
 
@@ -2153,37 +2474,53 @@ async function readCamera(token){
 
     if(!live())return;
 
+
+    /* OCR READING */
+
     if(deep&&worker&&!reading){
 
       reading=true;
 
-      worker.recognize(c).then(r=>{
+      worker.recognize(c)
 
-        const lines=r.data.text.split(/\n/);
+        .then(r=>{
 
-        const marked=lines.filter(
+          const lines=r.data.text.split(/\n/);
 
-          l=>/\b(S\/?N|IMEI|SERIAL)\b/i.test(l)
+          const marked=lines.filter(
 
-        );
+            l=>/\b(S\/?N|IMEI|SERIAL)\b/i.test(l)
 
-        const a=ids(
+          );
 
-          (marked.length?marked:lines).join("\n")
+          const a=ids(
 
-        ).filter(v=>/\d/.test(v));
+            (marked.length?marked:lines)
 
-        text=a.filter(v=>prev.includes(v));
+              .join("\n")
 
-        prev=a;
+          ).filter(
 
-      }).catch(()=>{}).finally(()=>{
+            v=>/\d/.test(v)
 
-        reading=false;
+          );
 
-      });
+          text=a.filter(
+
+            v=>prev.includes(v)
+
+          );
+
+          prev=a;
+
+        })
+
+        .catch(()=>{})
+
+        .finally(()=>reading=false);
 
     }
+
 
     const batch=[
 
@@ -2197,6 +2534,7 @@ async function readCamera(token){
       x=>!seen.has(x)
 
     ).slice(0,8);
+
 
     if(!batch.length)continue;
 
@@ -2212,6 +2550,9 @@ async function readCamera(token){
 
     if(!live())return;
 
+
+    /* AUTOMATIC MATCH */
+
     if(!r.ok||r.product){
 
       stop();
@@ -2221,9 +2562,13 @@ async function readCamera(token){
       result(
 
         norm(
-          r.product?.serial||
-          r.serial||
+
+          r.product?.serial ||
+
+          r.serial ||
+
           sn.value
+
         ),
 
         r
@@ -2234,9 +2579,15 @@ async function readCamera(token){
 
     }
 
+
+    /* UNKNOWN SERIAL IS ALLOWED */
+
     note(
+
       "guide",
+
       "Select the correct number or keep scanning."
+
     );
 
     for(const id of batch){
@@ -2280,238 +2631,16 @@ async function readCamera(token){
 }
 
 
-/* ==========================================
-   GRAPHICS FUNCTIONS
-========================================== */
-
-function grad(g,x,y,u,v,list){
-
-  const p=g.createLinearGradient(x,y,u,v);
-
-  list.forEach((c,i)=>{
-
-    p.addColorStop(
-      i/(list.length-1),
-      c
-    );
-
-  });
-
-  return p;
-
-}
-
-
-/* REFRIGERATOR AND WASHING MACHINE ART */
-
-function machines(g,x,y,k,t=0){
-
-  g.save();
-
-  g.translate(x,y);
-
-  g.scale(k,k);
-
-  const box=(x,y,w,h,c)=>{
-
-    g.fillStyle=c;
-
-    g.fillRect(x,y,w,h);
-
-  };
-
-  function disk(x,y,r,c){
-
-    g.fillStyle=c;
-
-    g.beginPath();
-
-    g.arc(x,y,r,0,Math.PI*2);
-
-    g.fill();
-
-  }
-
-  const metal=[
-
-    "#647478",
-    "#eff6f4",
-    "#bbc5ca",
-    "#e4e9eb",
-    "#879999"
-
-  ];
-
-  const steel=(x,w)=>
-    grad(g,x,0,x+w,0,metal);
-
-
-  /* REFRIGERATOR */
-
-  box(3,3,145,254,"#17282d");
-
-  box(0,0,140,90,steel(0,140));
-
-  box(0,95,140,159,steel(0,140));
-
-  box(0,89,140,3,"#647378");
-
-  box(0,95,140,2,"#fff");
-
-  box(8,65,4,22,"#455458");
-
-  box(8,101,4,47,"#455458");
-
-  box(49,12,41,3,"#ffffffa0");
-
-
-  /* WASHING MACHINE */
-
-  box(158,82,151,175,"#152427");
-
-  box(155,79,151,175,steel(155,151));
-
-  box(155,85,151,28,"#101e24");
-
-  box(161,89,47,18,steel(161,47));
-
-  disk(230,99,12,"#708488");
-
-  disk(230,99,10,steel(220,20));
-
-  box(264,96,19,4,"#68e9dd");
-
-  for(const [r,c] of [
-
-    [65,"#344148"],
-
-    [62,steel(168,124)],
-
-    [56,"#151f26"],
-
-    [49,steel(181,98)],
-
-    [45,"#0e2d37"],
-
-    [36,"#395562"]
-
-  ]){
-
-    disk(230,182,r,c);
-
-  }
-
-  g.translate(230,182);
-
-  g.rotate(t);
-
-  for(let i=0;i<3;i++){
-
-    g.rotate(Math.PI*2/3);
-
-    g.fillStyle="#c4eaf497";
-
-    g.beginPath();
-
-    g.moveTo(0,-40);
-
-    g.quadraticCurveTo(
-      -33,-22,-3,-6
-    );
-
-    g.quadraticCurveTo(
-      -10,-25,0,-40
-    );
-
-    g.fill();
-
-  }
-
-  g.restore();
-
-}
-
-
-/* FORM TOP APPLIANCE ICON */
-
-machines(
-
-  $("mini").getContext("2d"),
-
-  15,
-
-  10,
-
-  1
-
-);
-
-
-/* LOADING ANIMATION */
-
-let loadingFrame=0;
-
-function startLoading(){
-
-  cancelAnimationFrame(loadingFrame);
-
-  const c=$("spin");
-
-  const g=c.getContext("2d");
-
-  const reduce=matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  function animate(t){
-
-    if($("wait").hidden)return;
-
-    g.clearRect(0,0,c.width,c.height);
-
-    machines(
-
-      g,
-
-      15,
-
-      10,
-
-      1,
-
-      reduce?0:t*.004
-
-    );
-
-    g.fillStyle="#fff5a7";
-
-    g.font="26px Arial";
-
-    g.fillText("✦",185,40);
-
-    g.fillText("✦",294,59);
-
-    if(!reduce){
-
-      loadingFrame=requestAnimationFrame(animate);
-
-    }
-
-  }
-
-  animate(performance.now());
-
-}
-
-
-/* ==========================================
-   SCRATCH CARD SYSTEM
-========================================== */
+/* ===================================
+   SCRATCH CARD AND COUPON
+   =================================== */
 
 const foil=$("foil");
 
 const fg=foil.getContext("2d",{
+
   willReadFrequently:true
+
 });
 
 const ticket=$("ticket");
@@ -2537,16 +2666,6 @@ function show(id){
 
   }
 
-  if(id==="wait"){
-
-    startLoading();
-
-  }else{
-
-    cancelAnimationFrame(loadingFrame);
-
-  }
-
   (id?$("stage"):form).scrollIntoView({
 
     block:"center"
@@ -2555,8 +2674,6 @@ function show(id){
 
 }
 
-
-/* VALIDATE NEW AND OLD COUPONS */
 
 function valid(r){
 
@@ -2567,25 +2684,21 @@ function valid(r){
     r.ok===true &&
 
     [
-      250,
-      350,
-      500,
-      750,
-      1000,
-      2000,
-      3000
+      250,350,500,750,
+      1000,2000,3000
     ].includes(r.reward) &&
 
     typeof r.coupon==="string" &&
 
-    /^(?:SAM-GAN|GAN-SAM)(?:-[A-F0-9]{4}){3}$/.test(r.coupon)
+    /^(?:SAM-GAN|GAN-SAM)(?:-[A-F0-9]{4}){3}$/
+      .test(r.coupon)
 
   );
 
 }
 
 
-/* SAVE COUPON SESSION */
+/* COUPON SESSION */
 
 function keep(){
 
@@ -2612,59 +2725,169 @@ function keep(){
 }
 
 
-/* SCRATCH DESIGN */
+/* MINT LUXURY IMAGES */
+
+let mintJob;
+
+function loadMint(file,w,h){
+
+  return new Promise((resolve,reject)=>{
+
+    const img=new Image();
+
+    const timer=setTimeout(
+      reject,
+      15000
+    );
+
+    img.onload=()=>{
+
+      clearTimeout(timer);
+
+      if(
+
+        img.naturalWidth===w &&
+
+        img.naturalHeight===h
+
+      ){
+
+        resolve(img);
+
+      }else{
+
+        reject();
+
+      }
+
+    };
+
+    img.onerror=()=>{
+
+      clearTimeout(timer);
+
+      reject();
+
+    };
+
+    img.src="./"+file;
+
+  });
+
+}
+
+
+function mintArt(){
+
+  if(!mintJob){
+
+    mintJob=Promise.all([
+
+      loadMint(
+
+        "mint-coupon.webp",
+
+        1254,
+
+        1254
+
+      ),
+
+      loadMint(
+
+        "mint-numbers.webp",
+
+        1536,
+
+        1024
+
+      )
+
+    ]).catch(()=>{
+
+      mintJob=null;
+
+      return null;
+
+    });
+
+  }
+
+  return mintJob;
+
+}
+
+
+/* PRELOAD FOR FAST REVEAL */
+
+mintArt();
+
+
+/* MINT SCRATCH SURFACE */
 
 function scratch(){
 
-  fg.globalCompositeOperation="source-over";
+  const grad=fg.createLinearGradient(
 
-  fg.fillStyle=grad(
-
-    fg,
-
-    0,0,
-
-    720,380,
-
-    [
-
-      "#74cbbb",
-
-      "#f9fff7",
-
-      "#a5ddd1",
-
-      "#ffffeb",
-
-      "#7dcdba"
-
-    ]
+    0,0,720,400
 
   );
 
-  fg.fillRect(0,0,720,400);
+  [
 
-  fg.strokeStyle="#357468";
+    "#85cdb7",
+
+    "#faffed",
+
+    "#a4dfcd",
+
+    "#fff5cf",
+
+    "#7fc8b2"
+
+  ].forEach((c,i)=>{
+
+    grad.addColorStop(i/4,c);
+
+  });
+
+  foil.style.filter="none";
+
+  fg.globalCompositeOperation="source-over";
+
+  fg.fillStyle=grad;
+
+  fg.fillRect(
+    0,0,720,400
+  );
+
+  fg.strokeStyle="#2c7461";
 
   fg.setLineDash([10,7]);
 
   fg.lineWidth=2;
 
-  fg.strokeRect(20,20,680,360);
+  fg.strokeRect(
+    20,20,680,360
+  );
 
   fg.textAlign="center";
 
-  fg.fillStyle="#003c32";
+  fg.fillStyle="#053d31";
 
   fg.font="bold italic 62px Arial";
 
-  fg.fillText("Scratch here",360,222);
+  fg.fillText(
+    "Scratch here",
+    360,
+    222
+  );
 
   fg.font="32px serif";
 
-  fg.fillText("✦",360,132);
+  fg.fillText("✦",360,128);
 
-  fg.fillText("✦",360,296);
+  fg.fillText("✦",360,300);
 
   fg.setLineDash([]);
 
@@ -2677,20 +2900,26 @@ function scratch(){
   show("scratch");
 
   foil.focus({
+
     preventScroll:true
+
   });
 
 }
 
 
-/* SCRATCH DETECTION */
+/* SCRATCH WITH FINGER OR MOUSE */
 
 function rub(e){
 
   if(
-    finger!==e.pointerId||
-    opened||
+
+    finger!==e.pointerId ||
+
+    opened ||
+
     !receipt
+
   )return;
 
   const b=foil.getBoundingClientRect();
@@ -2711,23 +2940,35 @@ function rub(e){
 
   fg.beginPath();
 
-  fg.arc(x,y,47,0,Math.PI*2);
+  fg.arc(
+    x,y,47,0,2*Math.PI
+  );
 
   fg.fill();
 
   const pixels=fg.getImageData(
+
     0,0,720,400
+
   ).data;
 
   let count=0;
 
   for(
+
     let i=3;
+
     i<pixels.length;
-    i+=4*101
+
+    i+=404
+
   ){
 
-    if(pixels[i]<128)count++;
+    if(pixels[i]<128){
+
+      count++;
+
+    }
 
   }
 
@@ -2739,10 +2980,15 @@ function rub(e){
 
 }
 
-
 foil.onpointerdown=e=>{
 
-  if(finger!==null||e.button!==0)return;
+  if(
+
+    finger!==null ||
+
+    e.button!==0
+
+  )return;
 
   finger=e.pointerId;
 
@@ -2754,9 +3000,7 @@ foil.onpointerdown=e=>{
 
 };
 
-
 foil.onpointermove=rub;
-
 
 foil.onpointercancel=
 foil.onlostpointercapture=
@@ -2770,10 +3014,9 @@ foil.onpointerup=e=>{
 
 };
 
-
 foil.onkeydown=e=>{
 
-  if(["Enter"," "].includes(e.key)){
+  if(e.key==="Enter"||e.key===" "){
 
     e.preventDefault();
 
@@ -2783,606 +3026,206 @@ foil.onkeydown=e=>{
 
 };
 
-
 foil.onclick=e=>{
 
-  if(e.detail===0)reveal();
+  if(e.detail===0){
+
+    reveal();
+
+  }
 
 };
 
 
-/* ==========================================
-   EMERALD GOLD COUPON DESIGN
-   HD 2048 × 2048
-========================================== */
+/* ===================================
+   MINT LUXURY COUPON
+   2048 x 2048 HIGH RESOLUTION
+   =================================== */
 
-function drawCoupon(){
+function paintMint(bg,digits){
+
+  ticket.width=2048;
+
+  ticket.height=2048;
 
   const g=ticket.getContext("2d");
 
-  const a=receipt.reward;
+  const k=2048/1254;
 
-  const code=receipt.coupon;
+  g.setTransform(
 
-  g.setTransform(2,0,0,2,0,0);
-
-  const gold=[
-
-    "#fff8bc",
-
-    "#fcd56d",
-
-    "#fffacc",
-
-    "#ce8412",
-
-    "#fff08a",
-
-    "#d69420"
-
-  ];
-
-
-  /* EMERALD GREEN BACKGROUND */
-
-  const glow=g.createRadialGradient(
-
-    512,685,50,
-
-    512,560,750
+    k,0,0,k,0,0
 
   );
 
-  glow.addColorStop(0,"#159a76");
+  g.imageSmoothingEnabled=true;
 
-  glow.addColorStop(.54,"#004c39");
+  g.imageSmoothingQuality="high";
 
-  glow.addColorStop(1,"#001e18");
 
-  g.fillStyle=glow;
+  /* ORIGINAL COUPON ARTWORK */
 
-  g.fillRect(0,0,1024,1024);
+  g.drawImage(
 
+    bg,
 
-  /* GOLDEN SPARKLE */
+    0,0,
 
-  function star(x,y,r){
-
-    g.save();
-
-    g.translate(x,y);
-
-    g.fillStyle="#fff6bd";
-
-    g.shadowBlur=18;
-
-    g.shadowColor="#ffca4a";
-
-    g.beginPath();
-
-    g.moveTo(0,-r);
-
-    for(const p of [
-
-      [r,0],
-
-      [0,r],
-
-      [-r,0],
-
-      [0,-r]
-
-    ]){
-
-      g.quadraticCurveTo(0,0,...p);
-
-    }
-
-    g.fill();
-
-    g.restore();
-
-  }
-
-
-  /* BACKGROUND STARS */
-
-  for(let i=0;i<54;i++){
-
-    const x=14+(i*491)%996;
-
-    const y=20+(i*i*137)%805;
-
-    if(x<68||x>956||y>574){
-
-      star(x,y,3+i%9);
-
-    }
-
-  }
-
-
-  /* GOLDEN AND GREEN WAVES */
-
-  for(const dir of [-1,1]){
-
-    g.save();
-
-    g.translate(512,0);
-
-    g.scale(dir,1);
-
-    for(let j=0;j<10;j++){
-
-      g.strokeStyle=
-        j===0?"#ffd670":"#91ffe333";
-
-      g.lineWidth=j===0?7:2;
-
-      g.beginPath();
-
-      g.moveTo(0,810);
-
-      g.bezierCurveTo(
-
-        270,
-
-        566+j*20,
-
-        344,
-
-        866+j*15,
-
-        568,
-
-        594+j*17
-
-      );
-
-      g.stroke();
-
-    }
-
-    g.restore();
-
-  }
-
-
-  /* TEXT FITTING FUNCTION */
-
-  function line(
-    text,
-    y,
-    w,
-    h,
-    font,
-    color,
-    effect=0,
-    x=512
-  ){
-
-    g.save();
-
-    g.font=font;
-
-    g.textAlign="center";
-
-    g.textBaseline="alphabetic";
-
-    g.lineJoin="round";
-
-    const m=g.measureText(text);
-
-    const up=m.actualBoundingBoxAscent||75;
-
-    const dn=m.actualBoundingBoxDescent||0;
-
-    g.translate(x,y);
-
-    g.scale(
-
-      w/Math.max(m.width,1),
-
-      h/(up+dn)
-
-    );
-
-    const base=(up-dn)/2;
-
-    if(effect){
-
-      g.shadowColor="#00160e";
-
-      g.shadowBlur=19;
-
-      g.shadowOffsetY=10;
-
-      g.strokeStyle="#78430b";
-
-      g.lineWidth=2.2;
-
-      g.strokeText(text,0,base+2);
-
-      g.shadowBlur=0;
-
-      g.shadowOffsetY=0;
-
-      g.strokeStyle="#ffd679";
-
-      g.lineWidth=1.6;
-
-      g.strokeText(text,0,base);
-
-    }
-
-    g.fillStyle=effect===2
-      ?grad(g,-5,-36,5,36,gold)
-      :color;
-
-    g.fillText(text,0,base);
-
-    g.restore();
-
-  }
-
-
-  const bold="900 100px Arial, sans-serif";
-
-
-  /* SAMSUNG × GANPATI BRAND */
-
-  line(
-
-    "SAMSUNG  ×  GANPATI",
-
-    40,
-
-    620,
-
-    34,
-
-    bold,
-
-    "#ffffff"
+    1254,1254
 
   );
 
 
-  /* CONGRATULATIONS HEADING */
+  /* GREEN GOLD 3D DIGITS */
 
-  const headingFont=scriptFont
+  const glyph={
 
-    ?'100px "Satisfy"'
+    "₹":[63,74,306,437],
 
-    :'italic bold 100px "Brush Script MT","Segoe Script",Georgia,serif';
+    0:[1159,65,323,450],
 
-  line(
+    1:[442,559,224,435],
 
-    "Congratulations!",
+    2:[772,557,330,438],
 
-    134,
+    3:[413,65,319,451],
 
-    855,
+    5:[787,71,323,445],
 
-    124,
+    7:[1162,563,325,432]
 
-    headingFont,
-
-    "#fffceb",
-
-    1
-
-  );
+  };
 
 
-  /* EXCLUSIVE DISCOUNT TEXT */
+  /* DYNAMIC REWARD AMOUNT */
 
-  line(
+  const parts=Array.from(
 
-    "You’ve Got an Exclusive Discount!",
+    "₹"+receipt.reward,
 
-    232,
-
-    805,
-
-    43,
-
-    bold,
-
-    "#fff6cf"
+    ch=>glyph[ch]
 
   );
 
+  const total=parts.reduce(
 
-  /* CUSTOM GOLD RUPEE SYMBOL */
+    (n,p)=>n+p[2]/p[3],
 
-  const left=a>=1000?93:142;
+    0
+
+  );
+
+  const h=parts.length===4
+
+    ?282
+
+    :253;
+
+  const width=664;
+
+  let x=42;
 
   g.save();
 
-  g.translate(left,274);
+  g.shadowColor="rgba(50,42,6,.32)";
 
-  g.scale(2,2.1);
+  g.shadowOffsetY=9;
 
-  g.lineJoin="round";
+  g.shadowBlur=10;
 
-  const rupee=new Path2D(
+  for(const p of parts){
 
-    "M0 2H69L67 15H48Q52 18 53 25H68L66 38H53Q50 55 27 60L58 98H32L0 61V48H9Q27 48 32 38H0L2 25H33Q30 15 15 15H0Z"
+    const w=width*(p[2]/p[3])/total;
 
-  );
+    g.drawImage(
 
-  g.fillStyle="#80480a";
+      digits,
 
-  g.translate(0,3);
+      ...p,
 
-  g.fill(rupee);
+      x,
 
-  g.translate(0,-3);
+      894-h,
 
-  g.strokeStyle="#ffdc85";
+      w,
 
-  g.lineWidth=1.4;
+      h
 
-  g.stroke(rupee);
+    );
 
-  g.fillStyle=grad(
-    g,18,0,37,100,gold
-  );
+    x+=w;
 
-  g.fill(rupee);
+  }
 
   g.restore();
 
 
-  /* DYNAMIC GOLDEN CASHBACK AMOUNT */
+  /* UNIQUE COUPON CODE */
 
-  line(
+  const code=receipt.coupon;
 
-    String(a),
+  g.save();
 
-    377,
+  g.font="900 100px Arial,Helvetica,sans-serif";
 
-    1024-2*left-155,
+  if("letterSpacing" in g){
 
-    207,
-
-    bold,
-
-    "#ffde72",
-
-    2,
-
-    589.5
-
-  );
-
-
-  /* CASHBACK TEXT */
-
-  line(
-
-    "C A S H B A C K",
-
-    536,
-
-    604,
-
-    51,
-
-    bold,
-
-    "#ffffff"
-
-  );
-
-  star(182,536,20);
-
-  star(842,536,20);
-
-
-  /* APPLIANCE DISPLAY PLATFORM */
-
-  g.fillStyle=grad(
-
-    g,
-
-    240,0,
-
-    784,0,
-
-    [
-
-      "#001f19",
-
-      "#08735c",
-
-      "#001e17"
-
-    ]
-
-  );
-
-  g.beginPath();
-
-  g.ellipse(
-
-    512,
-
-    830,
-
-    272,
-
-    25,
-
-    0,
-
-    0,
-
-    Math.PI*2
-
-  );
-
-  g.fill();
-
-  g.fillRect(240,810,544,20);
-
-  g.beginPath();
-
-  g.ellipse(
-
-    512,
-
-    810,
-
-    272,
-
-    28,
-
-    0,
-
-    0,
-
-    Math.PI*2
-
-  );
-
-  g.fillStyle=grad(
-
-    g,
-
-    240,800,
-
-    784,800,
-
-    [
-
-      "#004234",
-
-      "#138565",
-
-      "#003d30"
-
-    ]
-
-  );
-
-  g.fill();
-
-  g.lineWidth=4;
-
-  g.strokeStyle="#ffd777";
-
-  g.stroke();
-
-
-  /* REFRIGERATOR AND WASHING MACHINE */
-
-  machines(
-
-    g,
-
-    373,
-
-    582,
-
-    .9
-
-  );
-
-
-  /* CREAM COUPON CODE SECTION */
-
-  g.fillStyle="#fff8e7";
-
-  g.fillRect(0,864,1024,160);
-
-  g.strokeStyle="#d49935";
-
-  g.lineWidth=2;
-
-  g.setLineDash([10,7]);
-
-  g.beginPath();
-
-  g.moveTo(0,876);
-
-  g.lineTo(1024,876);
-
-  g.moveTo(0,1012);
-
-  g.lineTo(1024,1012);
-
-  g.stroke();
-
-  g.setLineDash([]);
-
-
-  /* TICKET CUTS */
-
-  for(const x of [0,1024]){
-
-    g.beginPath();
-
-    g.arc(
-      x,
-      944,
-      22,
-      0,
-      Math.PI*2
-    );
-
-    g.fillStyle="#003e30";
-
-    g.fill();
+    g.letterSpacing="2px";
 
   }
 
+  g.textAlign="center";
 
-  /* COUPON CODE HEADING */
+  g.textBaseline="alphabetic";
 
-  line(
+  const m=g.measureText(code);
 
-    "C O U P O N   C O D E",
+  const up=m.actualBoundingBoxAscent||73;
 
-    906,
+  const down=m.actualBoundingBoxDescent||0;
 
-    362,
+  g.translate(
 
-    21,
+    627,
 
-    bold,
-
-    "#125443"
+    1174
 
   );
 
+  g.scale(
 
-  /* ACTUAL UNIQUE SAM-GAN CODE */
+    1090/m.width,
 
-  line(
+    63/(up+down)
+
+  );
+
+  g.shadowColor="#001d18aa";
+
+  g.shadowBlur=10;
+
+  g.shadowOffsetY=5;
+
+  g.fillStyle="#ffffff";
+
+  g.fillText(
 
     code,
 
-    963,
+    0,
 
-    900,
-
-    49,
-
-    bold,
-
-    "#003526"
+    (up-down)/2
 
   );
 
+  g.restore();
 
   ticket.setAttribute(
 
     "aria-label",
 
     "Congratulations! You’ve Got an Exclusive Discount! Cashback ₹"+
-    a+
+    receipt.reward+
     ". Coupon code "+
     code
 
@@ -3391,9 +3234,7 @@ function drawCoupon(){
 }
 
 
-/* ==========================================
-   FULL PAGE CELEBRATION
-========================================== */
+/* FULL SCREEN CELEBRATION */
 
 function celebrate(){
 
@@ -3401,7 +3242,7 @@ function celebrate(){
 
     matchMedia(
       "(prefers-reduced-motion: reduce)"
-    ).matches||
+    ).matches ||
 
     !Element.prototype.animate
 
@@ -3411,21 +3252,19 @@ function celebrate(){
 
   const colors=[
 
-    "#ffbe33",
+    "#ffbd2d",
 
-    "#fff0a6",
+    "#ffef9b",
 
-    "#62ffdb",
+    "#49e4ad",
 
     "#ffffff",
 
-    "#12bd90",
-
-    "#ffc400"
+    "#129069"
 
   ];
 
-  for(let i=0;i<100;i++){
+  for(let i=0;i<86;i++){
 
     const p=document.createElement("i");
 
@@ -3434,64 +3273,53 @@ function celebrate(){
     p.style.cssText=
 
       "position:fixed;"+
-
-      "z-index:9999;"+
-
       "pointer-events:none;"+
-
-      "top:48%;"+
-
+      "z-index:99;"+
       "left:50%;"+
-
+      "top:48%;"+
       "width:8px;"+
-
       "height:15px;"+
-
-      "border-radius:2px;"+
-
-      "background:"+colors[i%colors.length];
+      "background:"+colors[i%5];
 
     document.body.append(p);
 
-    p.animate(
+    p.animate([
 
-      [
+      {
 
-        {
+        transform:"scale(.2)"
 
-          transform:"scale(.2)",
+      },
 
-          opacity:1
+      {
 
-        },
+        transform:
 
-        {
+          "translate("+
+          x*.7+
+          "vw,-"+
+          Math.random()*52+
+          "vh) rotate(210deg)",
 
-          transform:
-            "translate("+
-            x*.7+
-            "vw,-"+
-            Math.random()*54+
-            "vh) rotate(230deg)",
+        offset:.4
 
-          offset:.42
+      },
 
-        },
+      {
 
-        {
+        transform:
 
-          transform:
-            "translate("+
-            x+
-            "vw,56vh) rotate(660deg)",
+          "translate("+
+          x+
+          "vw,56vh) rotate(660deg)",
 
-          opacity:0
+        opacity:0
 
-        }
+      }
 
-      ],
+    ],
 
-      850+Math.random()*300
+    850+Math.random()*300
 
     ).onfinish=()=>p.remove();
 
@@ -3500,9 +3328,7 @@ function celebrate(){
 }
 
 
-/* ==========================================
-   AUTOMATIC HOME AFTER DOWNLOAD
-========================================== */
+/* AUTO HOME AFTER 10 SECONDS */
 
 function home(){
 
@@ -3558,7 +3384,13 @@ function saved(){
 }
 
 
-addEventListener("pageshow",home);
+addEventListener(
+
+  "pageshow",
+
+  home
+
+);
 
 document.addEventListener(
 
@@ -3569,9 +3401,7 @@ document.addEventListener(
 );
 
 
-/* ==========================================
-   COUPON REVEAL AND HD DOWNLOAD
-========================================== */
+/* REVEAL COUPON */
 
 async function reveal(restore=false){
 
@@ -3581,29 +3411,62 @@ async function reveal(restore=false){
 
   keep();
 
-  if(document.fonts&&!scriptFont){
+  if(restore){
 
-    try{
-
-      const loaded=await Promise.race([
-
-        document.fonts.load('100px "Satisfy"'),
-
-        sleep(350).then(()=>[])
-
-      ]);
-
-      if(loaded.length){
-
-        scriptFont=true;
-
-      }
-
-    }catch{}
+    show("wait");
 
   }
 
-  drawCoupon();
+  const pair=await mintArt();
+
+
+  /* COUPON RECOVERY */
+
+  if(!pair){
+
+    show("prize");
+
+    ticket.hidden=true;
+
+    const info=document.createElement("p");
+
+    info.style.cssText=
+
+      "color:white;"+
+      "text-align:center;"+
+      "padding:20px";
+
+    info.textContent=
+
+      "Cashback ₹"+
+      receipt.reward+
+      " · "+
+      receipt.coupon;
+
+    dl.before(info);
+
+    dl.href=location.href;
+
+    dl.onclick=e=>{
+
+      e.preventDefault();
+
+      location.reload();
+
+    };
+
+    dl.textContent="Reload coupon";
+
+    dl.hidden=false;
+
+    return;
+
+  }
+
+
+  /* FINAL COUPON */
+
+  paintMint(...pair);
 
   show("prize");
 
@@ -3614,7 +3477,7 @@ async function reveal(restore=false){
   }
 
 
-  /* GENERATE HIGH RESOLUTION PNG */
+  /* HIGH QUALITY DOWNLOAD */
 
   ticket.toBlob(blob=>{
 
@@ -3629,19 +3492,18 @@ async function reveal(restore=false){
     dl.hidden=false;
 
     dl.focus({
+
       preventScroll:true
+
     });
-
-
-    /* DOWNLOAD BUTTON */
 
     dl.onclick=async e=>{
 
       if(
 
-        !blob||
+        !blob ||
 
-        !window.showSaveFilePicker||
+        !window.showSaveFilePicker ||
 
         window.top!==window
 
@@ -3708,15 +3570,24 @@ async function reveal(restore=false){
 }
 
 
-/* ==========================================
+/* ===================================
    FINAL FORM SUBMISSION
-========================================== */
+   =================================== */
 
 form.onsubmit=async e=>{
 
   e.preventDefault();
 
-  if(busy||blocked||receipt)return;
+  if(
+
+    busy ||
+
+    blocked ||
+
+    receipt
+
+  )return;
+
 
   const customer=$("customer").value.trim();
 
@@ -3724,8 +3595,6 @@ form.onsubmit=async e=>{
 
   const serial=norm(sn.value);
 
-
-  /* CUSTOMER VALIDATION */
 
   if(!/^\p{L}/u.test(customer)){
 
@@ -3740,8 +3609,6 @@ form.onsubmit=async e=>{
   }
 
 
-  /* BILL AMOUNT VALIDATION */
-
   if(!(Number(amount)>0)){
 
     return note(
@@ -3755,8 +3622,6 @@ form.onsubmit=async e=>{
   }
 
 
-  /* BILL PHOTO VALIDATION */
-
   if(!invoice){
 
     return note(
@@ -3769,8 +3634,6 @@ form.onsubmit=async e=>{
 
   }
 
-
-  /* MANDATORY SERIAL NUMBER */
 
   if(!validID(serial)){
 
@@ -3805,7 +3668,11 @@ form.onsubmit=async e=>{
 
         return (
 
-          c==="x"?n:(n&3)|8
+          c==="x"
+
+            ?n
+
+            :(n&3)|8
 
         ).toString(16);
 
@@ -3813,8 +3680,6 @@ form.onsubmit=async e=>{
 
   }
 
-
-  /* FORM DATA */
 
   const data={
 
@@ -3846,17 +3711,42 @@ form.onsubmit=async e=>{
   lock(true);
 
 
-  /* START LOADING ANIMATION */
+  /* SHOW ANIMATION */
 
   show("wait");
 
 
-  /* SAVE DATA IN GOOGLE SHEET */
+  /* CHECK IMAGE AVAILABILITY */
+
+  if(!(await mintArt())){
+
+    lock(false);
+
+    show("");
+
+    note(
+
+      "msg",
+
+      "Coupon images could not load. Please retry."
+
+    );
+
+    $("msg").scrollIntoView({
+
+      block:"nearest"
+
+    });
+
+    return;
+
+  }
+
+
+  /* SAVE IN GOOGLE SHEET */
 
   const r=await api(data);
 
-
-  /* HANDLE ERROR */
 
   if(!valid(r)){
 
@@ -3864,7 +3754,11 @@ form.onsubmit=async e=>{
 
     show("");
 
-    if($("info").textContent==="Checking product…"){
+    if(
+
+      $("info").textContent==="Checking product…"
+
+    ){
 
       note("info");
 
@@ -3907,17 +3801,12 @@ form.onsubmit=async e=>{
 
   form.reset();
 
-
-  /* UNLOCK SCRATCH CARD */
-
   scratch();
 
 };
 
 
-/* ==========================================
-   RESTORE EXISTING COUPON ON REFRESH
-========================================== */
+/* RESTORE COUPON ON REFRESH */
 
 try{
 
@@ -3941,7 +3830,13 @@ try{
 
       }
 
-      if(!deadline||deadline>Date.now()){
+      if(
+
+        !deadline ||
+
+        deadline>Date.now()
+
+      ){
 
         reveal(true);
 
