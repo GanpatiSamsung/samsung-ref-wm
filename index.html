@@ -1810,7 +1810,7 @@ function result(id,r){
 
 
   sn.value=id;
-
+updateSerialCount();
 
   if(r.tag==="DUPLICATE"){
 
@@ -1917,31 +1917,68 @@ async function check(){
 
 /* AUTOMATIC CHECK AT 14 CHARACTERS */
 
-sn.oninput=()=>{
+sn.maxLength = 14;
 
-  resetCheck();
+const serialCount = document.querySelector(
+  'label[for="serial"] small'
+);
 
+serialCount.setAttribute("aria-live", "polite");
+serialCount.style.fontWeight = "700";
 
-  if(validID(sn.value)){
+function updateSerialCount() {
+  const left = 14 - sn.value.length;
 
-    timer=setTimeout(check,350);
+  serialCount.textContent = left
+    ? "(" + left + " left)"
+    : "(✓ 14/14)";
 
-  }else if(sn.value){
+  serialCount.style.color = left
+    ? "#50736b"
+    : "#00765c";
+}
+
+sn.onpaste = e => {
+  const text = e.clipboardData.getData("text");
+  const selected = sn.selectionEnd - sn.selectionStart;
+
+  if (
+    sn.value.length - selected + text.length > 14 ||
+    /[^a-z0-9]/i.test(text)
+  ) {
+    e.preventDefault();
 
     note(
-
       "info",
-
-      serialHelp,
-
-      sn.value.length>=14?"bad":""
-
+      "Use up to 14 letters or numbers only.",
+      "bad"
     );
-
   }
-
 };
 
+sn.oninput = () => {
+  resetCheck();
+
+  const clean = sn.value
+    .replace(/[^a-z0-9]/gi, "")
+    .slice(0, 14);
+
+  if (sn.value !== clean) {
+    sn.value = clean;
+  }
+
+  updateSerialCount();
+
+  if (validID(sn.value)) {
+    timer = setTimeout(check, 350);
+  }
+};
+
+updateSerialCount();
+
+form.onreset = () => setTimeout(updateSerialCount, 0);
+
+addEventListener("pageshow", updateSerialCount);
 
 sn.onkeydown=e=>{
 
